@@ -385,6 +385,12 @@
       color: #fca5a5;
     }
 
+    .pill-blue {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--accent);
+      color: #7dd3fc;
+    }
+
     .main-stage {
       flex: 1;
       width: 100%;
@@ -522,7 +528,7 @@
     .status-msg.error { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--danger); color: #fecaca; }
     .status-msg.success { background: rgba(34, 197, 94, 0.18); border: 1px solid var(--success); color: #bbf7d0; }
 
-    /* SABİT DUYURU & SOHBET */
+    /* SABİT DUYURU & SOHBET ODALARI */
     .pinned-banner {
       background: rgba(251, 191, 36, 0.1);
       border: 1px solid rgba(251, 191, 36, 0.45);
@@ -543,30 +549,82 @@
       color: #fecaca;
     }
 
+    .room-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .room-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--silver-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .room-btn:hover { color: #fff; }
+    .room-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.25));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #fff;
+    }
+
+    .dm-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(16, 32, 58, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
     .chat-box {
       height: clamp(230px, 46dvh, 410px);
       overflow-y: auto;
-      background: var(--bg-input);
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 45%),
+        var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
       margin-bottom: 8px;
     }
 
     .msg {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 7px 11px;
-      border-radius: 10px;
-      max-width: 88%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 8px 12px;
+      border-radius: 12px;
+      max-width: 86%;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .msg.own-msg {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.26), rgba(56, 189, 248, 0.14));
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .msg.admin-msg {
       border-color: var(--gold);
-      background: rgba(251, 191, 36, 0.09);
+      background: rgba(251, 191, 36, 0.11);
     }
 
     .msg-head {
@@ -577,22 +635,22 @@
       gap: 8px;
       font-size: 0.7rem;
       color: var(--accent);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       font-weight: 700;
     }
 
     .msg.admin-msg .msg-head { color: var(--gold); }
     .msg-quote {
-      background: rgba(56, 189, 248, 0.1);
+      background: rgba(56, 189, 248, 0.12);
       border-left: 2.5px solid var(--accent);
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 0.72rem;
       color: var(--silver-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       overflow-wrap: anywhere;
     }
-    .msg-body { font-size: 0.85rem; color: #fff; overflow-wrap: anywhere; }
+    .msg-body { font-size: 0.86rem; color: #fff; overflow-wrap: anywhere; line-height: 1.4; }
 
     .reply-bar {
       display: flex;
@@ -836,11 +894,16 @@
       font-size: 0.76rem;
     }
 
-    .mvp-row {
+    .mvp-box {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      align-items: center;
+      gap: 6px;
       margin-top: 4px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(251, 191, 36, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.25);
     }
 
     /* GAZETE: HERKESTE BİREBİR AYNI BİÇİM, ALT ALTA AYRILMIŞ VE TAŞMASIZ */
@@ -883,6 +946,35 @@
       overflow-wrap: anywhere;
       word-break: break-word;
       max-width: 100%;
+    }
+
+    .reaction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .emoji-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .emoji-btn.selected {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
     }
 
     .info-card {
@@ -972,7 +1064,7 @@
   </style>
 </head>
 <body>
-  <div class="version-badge">v10</div>
+  <div class="version-badge">v11</div>
 
   <!-- ÜST CANLI BİLDİRİM BANDI -->
   <div id="liveToast" class="live-toast" role="status" aria-live="polite">
@@ -1107,6 +1199,9 @@
         <button type="button" class="nav-btn" id="navMatches" onclick="switchAppTab('matches')">
           📅 Maçlar
         </button>
+        <button type="button" class="nav-btn" id="navFixture" onclick="switchAppTab('fixture')">
+          🏟️ Fikstür
+        </button>
         <button type="button" class="nav-btn" id="navNews" onclick="switchAppTab('news')">
           📰 Gazete <span id="newsBadge" class="notif-badge hidden">0</span>
         </button>
@@ -1127,11 +1222,31 @@
     <main class="main-stage">
       <div id="globalNotice" class="status-msg" style="margin-bottom:10px;"></div>
 
-      <!-- SOHBET SEKMESİ -->
+      <!-- SOHBET SEKMESİ (GLOBAL / ÖZEL / OYUNCU) -->
       <section id="viewChat" class="panel">
         <div class="panel-top">
           <h2>💬 Takım Karargah Sohbeti</h2>
-          <span style="font-size:0.75rem; color:var(--silver-muted);">Canlı Kulüp Kanalı</span>
+          <span id="chatRoomSubtitle" style="font-size:0.75rem; color:var(--silver-muted);">Global Sohbet • Herkes</span>
+        </div>
+
+        <div class="room-bar">
+          <button type="button" class="room-btn active" id="roomBtnGlobal" onclick="switchChatRoom('global')">
+            🌍 Global Sohbet
+          </button>
+          <button type="button" class="room-btn" id="roomBtnPrivate" onclick="switchChatRoom('private')">
+            🔒 Özel Sohbet
+          </button>
+          <button type="button" class="room-btn" id="roomBtnPlayers" onclick="switchChatRoom('players')">
+            ⚽ Oyuncu Sohbeti
+          </button>
+        </div>
+
+        <div id="privatePeerBar" class="dm-picker hidden">
+          <strong style="color:#7dd3fc;">Özel Sohbet Kişisi:</strong>
+          <select id="privatePeerSelect" style="width:auto; min-width:200px; padding:5px 9px; font-size:0.78rem;" onchange="onPrivatePeerChange(this.value)">
+            <option value="">Kişi seç...</option>
+          </select>
+          <span id="privatePeerInfo" style="font-size:0.72rem; color:var(--silver-muted);">Sadece seçtiğin kişiyle aranızda görünür.</span>
         </div>
 
         <div class="pinned-banner" id="pinnedBanner">
@@ -1148,7 +1263,7 @@
 
         <form class="chat-form" id="chatForm">
           <input type="text" id="chatInput" placeholder="Takıma mesaj yaz..." required />
-          <button type="submit" class="btn btn-primary">Gönder</button>
+          <button type="submit" class="btn btn-primary" id="chatSendBtn">Gönder</button>
         </form>
       </section>
 
@@ -1264,11 +1379,36 @@
         <div class="cards-grid" id="matchesGrid"></div>
       </section>
 
-      <!-- GAZETE / HABERLER (JPG GÖRSEL DESTEKLİ) -->
+      <!-- FİKSTÜR BÖLÜMÜ (MİSAFİR HARİÇ HERKES GÖRÜR) -->
+      <section id="viewFixture" class="panel hidden">
+        <div class="panel-top">
+          <h2>🏟️ İman Power FC Fikstür</h2>
+          <span style="font-size:0.75rem; color:var(--silver-muted);">Misafir Rütbesi Hariç Kadro Görünümü</span>
+        </div>
+
+        <form id="fixtureForm" class="hidden" style="margin-bottom:12px; background:var(--bg-input); padding:11px; border-radius:10px; border:1px solid var(--border);">
+          <h3 style="font-size:0.84rem; color:var(--gold); margin-bottom:7px;">➕ Fikstüre Maç Ekle (Admin)</h3>
+          <div class="admin-grid">
+            <div class="form-group">
+              <label>Hafta / Karşılaşma</label>
+              <input type="text" id="fixtureMatchTitle" required placeholder="Örn: 1. Hafta • İman Power FC vs ..." />
+            </div>
+            <div class="form-group">
+              <label>Tarih, Saat & Saha</label>
+              <input type="text" id="fixtureMatchDate" required placeholder="Örn: Pazar 19:00 • Sümerler Saha" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Fikstüre Ekle</button>
+        </form>
+
+        <div id="fixtureContent" class="cards-grid"></div>
+      </section>
+
+      <!-- GAZETE / HABERLER (JPG GÖRSEL + TEK EMOJİ TEPKİ) -->
       <section id="viewNews" class="panel hidden">
         <div class="panel-top">
           <h2>📰 İman Power FC Gazetesi — Haberler & Duyurular</h2>
-          <span style="font-size:0.75rem; color:var(--silver-muted);">Birebir Biçim • Alt Alta Düzen</span>
+          <span style="font-size:0.75rem; color:var(--silver-muted);">Birebir Biçim • Tek Emoji Tepki</span>
         </div>
 
         <form id="newsForm" class="hidden" style="margin-bottom:14px; background:var(--bg-input); padding:12px; border-radius:12px; border:1px solid var(--border);">
@@ -1304,7 +1444,7 @@
       <section id="viewAbout" class="panel hidden">
         <div class="panel-top">
           <h2>ℹ️ İman Power FC Uygulama Hakkında</h2>
-          <span class="pill pill-gold">Sürüm v10 • Kuruluş 2024</span>
+          <span class="pill pill-gold">Sürüm v11 • Kuruluş 2024</span>
         </div>
 
         <div class="about-card" style="margin-bottom:10px;">
@@ -1316,42 +1456,17 @@
 
         <div class="about-grid">
           <div class="about-card">
-            <h3>🔐 Güvenli Giriş ve Onay Sistemi</h3>
+            <h3>🆕 Sürüm v11 Yenilikleri</h3>
             <p>
-              Kayıt olan oyuncular önce Gmail adresini doğrular, ardından Bekleme Salonu'na geçer. Yönetici onayı verildiği anda karargaha erişim açılır ve karşılama bilgilendirmesi gönderilir.
+              • Maç programının süresi dolduğunda yöneticiler kartta <strong>Bitti</strong> durumunu açabilir; Maçın Adamı oylaması devam eder.<br/>
+              • Sohbet bölümü <strong>Global Sohbet</strong>, <strong>Özel Sohbet</strong> (sadece iki kişi arasında) ve <strong>Oyuncu Sohbeti</strong> (Misafirler göremez) odalarına ayrıldı.<br/>
+              • Gazete haberlerine herkesin <strong>yalnızca tek bir emoji</strong> ile tepki verebileceği emoji alanı eklendi.<br/>
+              • Yönetici panelindeki ek Rütbe Paneli ile <strong>Personel</strong>, <strong>Yetkili</strong>, <strong>Oyuncu</strong>, <strong>Kıdemli</strong> ve <strong>Misafir</strong> rütbeleri atanabilir; <strong>Fikstür</strong> bölümü Misafir hariç herkeste görünür.
             </p>
           </div>
 
           <div class="about-card">
-            <h3>💬 Takım Sohbeti ve Üst Bildirimler</h3>
-            <p>
-              Takım arkadaşlarınla canlı mesajlaşabilir, mesajlara alıntıyla yanıt verebilir ve sabitlenen kulüp veya acil duyuruları takip edebilirsin. Yeni mesaj geldiğinde sekme sayacı, üst bildirim bandı ve hafif bildirim sesi devreye girer.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h3>⚽ 9 Kişilik Saha, Yedekler ve Oyuncu Kartı</h3>
-            <p>
-              Çimen saha üzerinde 9 kişilik dizilişi ve yedek kulübesini görebilir; kendi profil kartında forma numaranı, tercih ettiğin mevkiyi ve kısa notunu kaydedebilirsin.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h3>📅 Maçlar, Skor ve Maçın Adamı</h3>
-            <p>
-              Maç ve antrenmanlara Geliyorum / Belki / Gelemiyorum katılım bildirimi yapabilir, 9 kişilik kadro doluluk durumunu görebilir, maç skorunu takip edebilir ve maçın adamı için oy verebilirsin.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h3>📰 İman Power FC Gazetesi</h3>
-            <p>
-              Kulüp duyuruları ve özel paylaşımlar JPG görsel desteğiyle ve yazdığın satır/paragraf düzeni korunarak alt alta yayımlanır. Yeni haber eklendiğinde bildirim sistemi seni uyarır.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h3>✨ Bu Güncellemede Gelen Yenilikler (v10)</h3>
+            <h3>✨ Sürüm v10 Yenilikleri</h3>
             <p>
               • Maç kartlarına skor girme ve Maçın Adamı oylaması eklendi.<br/>
               • Kadro bölümüne Yedek Kulübesi ve kadro doluluk/eksik bilgisi eklendi.<br/>
@@ -1359,10 +1474,24 @@
               • Yeni mesaj ve gazete haberleri için üst bildirim bandı ve bildirim sesi eklendi.
             </p>
           </div>
+
+          <div class="about-card">
+            <h3>🔐 Güvenli Giriş ve Onay Sistemi</h3>
+            <p>
+              Kayıt olan oyuncular önce Gmail adresini doğrular, ardından Bekleme Salonu'na geçer. Yönetici onayı verildiği anda karargaha erişim açılır ve karşılama bilgilendirmesi gönderilir.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>⚽ 9 Kişilik Saha ve Oyuncu Kartı</h3>
+            <p>
+              Çimen saha üzerinde 9 kişilik dizilişi ve yedek kulübesini görebilir; kendi profil kartında forma numaranı, tercih ettiğin mevkiyi ve kısa notunu kaydedebilirsin.
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- YÖNETİCİ PANELİ -->
+      <!-- YÖNETİCİ PANELİ + EK RÜTBE (RANK) PANELİ -->
       <section id="viewAdmin" class="panel hidden">
         <div class="panel-top">
           <h2>🛡️ Yönetici Kontrol Merkezi</h2>
@@ -1376,14 +1505,22 @@
               Karargah sohbetindeki tüm mesajları temizleyebilir veya sabit duyuruyu acil uyarı moduna alabilirsin.
             </p>
             <button type="button" class="btn btn-danger" onclick="clearAllChat()">Tüm Sohbeti Temizle</button>
+
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <h3 style="font-size:0.9rem; color:var(--gold); margin-bottom:6px;">🏅 Oyuncu Rütbe (Rank) Paneli</h3>
+              <p style="font-size:0.74rem; color:var(--silver-muted); margin-bottom:8px;">
+                Rütbeler: <strong>Personel</strong>, <strong>Yetkili</strong>, <strong>Oyuncu</strong>, <strong>Kıdemli</strong>, <strong>Misafir</strong>. Fikstür ve Oyuncu Sohbeti Misafir rütbesine kapalıdır.
+              </p>
+              <div id="adminRankList" style="max-height:360px; overflow-y:auto;"></div>
+            </div>
           </div>
 
           <div class="panel" style="padding:12px;">
             <h3 style="font-size:0.9rem; color:#fff; margin-bottom:6px;">Üye Onay, Mail Takibi, Ban & Çıkarma</h3>
             <p style="font-size:0.74rem; color:var(--silver-muted); margin-bottom:8px;">
-              Kişinin mailini doğrulayıp doğrulamadığını, karargah onayını, mail gönderim durumunu ve forma/mevki bilgisini aşağıda net görebilirsin.
+              Kişinin mailini doğrulayıp doğrulamadığını, karargah onayını, mail gönderim durumunu ve rütbe/forma bilgisini aşağıda net görebilirsin.
             </p>
-            <div id="adminUsersList" style="max-height:420px; overflow-y:auto;"></div>
+            <div id="adminUsersList" style="max-height:460px; overflow-y:auto;"></div>
           </div>
         </div>
       </section>
@@ -1391,7 +1528,12 @@
   </div>
 
   <script>
+    const RANKS = ["Personel", "Yetkili", "Oyuncu", "Kıdemli", "Misafir"];
+    const NEWS_EMOJIS = ["🔥", "👏", "🦅", "💪", "❤️"];
+
     let activeTabName = "chat";
+    let activeChatRoom = "global";
+    let selectedPrivatePeerUid = "";
     let latestChatCount = 0;
     let latestNewsCount = 0;
     let seenChatCount = 0;
@@ -1504,12 +1646,21 @@
     }
 
     function switchAppTab(tab) {
+      if (tab === "fixture" && window.__isGuestRank && !window.__isAdminUser) {
+        const g = document.getElementById("globalNotice");
+        if (g) {
+          g.textContent = "Fikstür bölümünü Misafir rütbesindeki hesaplar görüntüleyemez.";
+          g.className = "status-msg show error";
+        }
+        return;
+      }
+
       activeTabName = tab;
       if (tab === "chat") seenChatCount = latestChatCount;
       if (tab === "news") seenNewsCount = latestNewsCount;
       refreshNotifBadges();
 
-      ["chat", "squad", "matches", "news", "about", "admin"].forEach((t) => {
+      ["chat", "squad", "matches", "fixture", "news", "about", "admin"].forEach((t) => {
         const cap = t[0].toUpperCase() + t.slice(1);
         const nav = document.getElementById("nav" + cap);
         const view = document.getElementById("view" + cap);
@@ -1621,9 +1772,44 @@
     let editingPlayerId = null;
     let replyingToMsg = null;
     let unsubUserWatch = null;
+    let unsubChatRoomWatch = null;
+    let unsubAllUsersWatch = null;
     let appInitialized = false;
     let selectedNewsImageData = "";
+    let allUsersCache = {};
     const mailInFlight = new Set();
+
+    function getUserRank(profileObj, adminFlag) {
+      if (adminFlag || (profileObj?.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        return "Yetkili";
+      }
+      const r = profileObj?.rank;
+      return RANKS.includes(r) ? r : "Oyuncu";
+    }
+
+    function applyRankVisibilityToUI() {
+      const rank = getUserRank(currentProfile, isAdmin);
+      const guest = !isAdmin && rank === "Misafir";
+      window.__isGuestRank = guest;
+      window.__isAdminUser = isAdmin;
+
+      const navFixture = document.getElementById("navFixture");
+      if (navFixture) {
+        navFixture.classList.toggle("hidden", guest);
+      }
+      if (guest && activeTabName === "fixture") {
+        switchAppTab("chat");
+      }
+
+      const roomPlayersBtn = document.getElementById("roomBtnPlayers");
+      if (roomPlayersBtn) {
+        roomPlayersBtn.classList.toggle("hidden", guest);
+      }
+      if (guest && activeChatRoom === "players") {
+        activeChatRoom = "global";
+        updateChatRoomButtons();
+      }
+    }
 
     function showStatus(elId, message, type = "success") {
       const el = document.getElementById(elId);
@@ -1700,6 +1886,7 @@
           name,
           email,
           phone,
+          rank: isAdminAccount ? "Yetkili" : "Oyuncu",
           jerseyNo: "",
           preferredPos: "",
           playerNote: "",
@@ -1796,6 +1983,7 @@
           name: email.split("@")[0],
           email,
           phone: "Telefon Yok",
+          rank: adminCheck ? "Yetkili" : "Oyuncu",
           emailVerified: true,
           approved: adminCheck,
           banned: false
@@ -1848,6 +2036,7 @@
 
         currentProfile = profile;
         isAdmin = adminCheck;
+        const rankLabel = getUserRank(profile, adminCheck);
         const isApproved = adminCheck || profile.approved === true;
 
         if (!isApproved) {
@@ -1864,7 +2053,7 @@
         document.getElementById("appShell").classList.remove("hidden");
 
         const jerseyText = profile.jerseyNo ? `#${profile.jerseyNo} • ` : "";
-        document.getElementById("activeUserSub").textContent = `${jerseyText}${profile.name} • Onaylandı`;
+        document.getElementById("activeUserSub").textContent = `${jerseyText}${profile.name} • ${rankLabel}`;
 
         document.getElementById("myJerseyNo").value = profile.jerseyNo || "";
         document.getElementById("myPreferredPos").value = profile.preferredPos || "";
@@ -1876,7 +2065,7 @@
 
         const badge = document.getElementById("statusBadge");
         badge.className = isAdmin ? "pill pill-gold" : "pill pill-green";
-        badge.textContent = isAdmin ? "ADMİN • Onaylandı" : "Onaylandı";
+        badge.textContent = isAdmin ? `ADMİN • ${rankLabel}` : `${rankLabel} • Onaylandı`;
 
         document.getElementById("navAdmin").classList.toggle("hidden", !isAdmin);
         document.getElementById("toggleEditModeBtn").classList.toggle("hidden", !isAdmin);
@@ -1884,19 +2073,27 @@
         document.getElementById("addSubBtn").classList.toggle("hidden", !isAdmin);
         document.getElementById("editPinBtn").classList.toggle("hidden", !isAdmin);
         document.getElementById("matchForm").classList.toggle("hidden", !isAdmin);
+        document.getElementById("fixtureForm").classList.toggle("hidden", !isAdmin);
         document.getElementById("newsForm").classList.toggle("hidden", !isAdmin);
+
+        applyRankVisibilityToUI();
 
         if (!appInitialized) {
           appInitialized = true;
           listenPinned();
-          listenChat();
+          subscribeChatRoom();
           listenSquad();
           listenSubs();
           listenMatches();
+          listenFixture();
           listenNews();
+          listenDirectoryForPrivateChat();
           if (isAdmin) {
             listenUsersForAdmin();
           }
+        } else {
+          subscribeChatRoom();
+          populatePrivatePeerSelect();
         }
       });
     }
@@ -1905,6 +2102,14 @@
       if (unsubUserWatch) {
         unsubUserWatch();
         unsubUserWatch = null;
+      }
+      if (unsubChatRoomWatch) {
+        unsubChatRoomWatch();
+        unsubChatRoomWatch = null;
+      }
+      if (unsubAllUsersWatch) {
+        unsubAllUsersWatch();
+        unsubAllUsersWatch = null;
       }
       currentProfile = null;
       isAdmin = false;
@@ -1944,7 +2149,7 @@
       showStatus("globalNotice", "Oyuncu kartın (forma & mevki) kaydedildi.", "success");
     });
 
-    /* SABİT DUYURU & SOHBET (YANIT VERME DESTEKLİ) */
+    /* SABİT DUYURU */
     function listenPinned() {
       onValue(ref(db, "pinnedNotice"), (snap) => {
         const val = snap.val();
@@ -1967,6 +2172,95 @@
         showStatus("globalNotice", "Sabit duyuru güncellendi.", "success");
       }
     };
+
+    /* SOHBET ODALARI: GLOBAL / ÖZEL / OYUNCU */
+    function updateChatRoomButtons() {
+      document.getElementById("roomBtnGlobal")?.classList.toggle("active", activeChatRoom === "global");
+      document.getElementById("roomBtnPrivate")?.classList.toggle("active", activeChatRoom === "private");
+      document.getElementById("roomBtnPlayers")?.classList.toggle("active", activeChatRoom === "players");
+      document.getElementById("privatePeerBar")?.classList.toggle("hidden", activeChatRoom !== "private");
+
+      const subEl = document.getElementById("chatRoomSubtitle");
+      const inputEl = document.getElementById("chatInput");
+      if (activeChatRoom === "global") {
+        if (subEl) subEl.textContent = "Global Sohbet • Tüm Karargah";
+        if (inputEl) inputEl.placeholder = "Global sohbete mesaj yaz...";
+      } else if (activeChatRoom === "private") {
+        const peer = allUsersCache[selectedPrivatePeerUid];
+        if (subEl) {
+          subEl.textContent = peer ? `Özel Sohbet • ${peer.name}` : "Özel Sohbet • Kişi Seç";
+        }
+        if (inputEl) {
+          inputEl.placeholder = peer ? `${peer.name} ile özel konuş...` : "Önce özel sohbet kişisi seç...";
+        }
+      } else {
+        if (subEl) subEl.textContent = "Oyuncu Sohbeti • Misafirler Göremez";
+        if (inputEl) inputEl.placeholder = "Oyuncu sohbetine mesaj yaz...";
+      }
+    }
+
+    function getPrivateChatPath() {
+      if (!currentProfile?.uid || !selectedPrivatePeerUid) return null;
+      const pair = [currentProfile.uid, selectedPrivatePeerUid].sort();
+      return `privateChats/${pair[0]}_${pair[1]}`;
+    }
+
+    function getCurrentChatDbPath() {
+      if (activeChatRoom === "players") return "playerMessages";
+      if (activeChatRoom === "private") return getPrivateChatPath();
+      return "messages";
+    }
+
+    window.switchChatRoom = (roomName) => {
+      const rank = getUserRank(currentProfile, isAdmin);
+      if (roomName === "players" && !isAdmin && rank === "Misafir") {
+        showStatus("globalNotice", "Oyuncu Sohbeti Misafir rütbesine kapalıdır.", "error");
+        return;
+      }
+      activeChatRoom = roomName;
+      cancelReply();
+      updateChatRoomButtons();
+      subscribeChatRoom();
+    };
+
+    window.onPrivatePeerChange = (peerUid) => {
+      selectedPrivatePeerUid = peerUid || "";
+      cancelReply();
+      updateChatRoomButtons();
+      subscribeChatRoom();
+    };
+
+    function listenDirectoryForPrivateChat() {
+      if (unsubAllUsersWatch) {
+        unsubAllUsersWatch();
+        unsubAllUsersWatch = null;
+      }
+      unsubAllUsersWatch = onValue(ref(db, "users"), (snap) => {
+        allUsersCache = snap.val() || {};
+        populatePrivatePeerSelect();
+      });
+    }
+
+    function populatePrivatePeerSelect() {
+      const sel = document.getElementById("privatePeerSelect");
+      if (!sel || !currentProfile?.uid) return;
+      const prevVal = selectedPrivatePeerUid || sel.value;
+      sel.innerHTML = '<option value="">Kişi seç...</option>';
+
+      Object.entries(allUsersCache).forEach(([uid, u]) => {
+        if (uid === currentProfile.uid) return;
+        const opt = document.createElement("option");
+        opt.value = uid;
+        opt.textContent = `${u.name || u.email} (${getUserRank(u, (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase())})`;
+        sel.appendChild(opt);
+      });
+
+      if (prevVal && allUsersCache[prevVal]) {
+        sel.value = prevVal;
+        selectedPrivatePeerUid = prevVal;
+      }
+      updateChatRoomButtons();
+    }
 
     window.startReplyToMessage = (sender, text) => {
       replyingToMsg = { sender, text };
@@ -1992,9 +2286,17 @@
       const text = input.value.trim();
       if (!text || !currentProfile) return;
 
-      await push(ref(db, "messages"), {
+      const chatPath = getCurrentChatDbPath();
+      if (!chatPath) {
+        showStatus("globalNotice", "Özel sohbet için önce bir kişi seçmelisin.", "error");
+        return;
+      }
+
+      const senderRank = getUserRank(currentProfile, isAdmin);
+      await push(ref(db, chatPath), {
         sender: currentProfile.name,
         senderEmail: currentProfile.email,
+        senderRank,
         isAdmin,
         replyTo: replyingToMsg ? { sender: replyingToMsg.sender, text: replyingToMsg.text } : null,
         text,
@@ -2004,47 +2306,72 @@
       cancelReply();
     });
 
-    function listenChat() {
-      onValue(ref(db, "messages"), (snapshot) => {
-        const box = document.getElementById("chatBox");
+    function subscribeChatRoom() {
+      if (unsubChatRoomWatch) {
+        unsubChatRoomWatch();
+        unsubChatRoomWatch = null;
+      }
+
+      const box = document.getElementById("chatBox");
+      const chatPath = getCurrentChatDbPath();
+      if (!chatPath) {
+        box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Özel konuşmak istediğin kişiyi yukarıdan seç.</p>';
+        return;
+      }
+
+      let roomInitialized = false;
+      let prevRoomCount = 0;
+
+      unsubChatRoomWatch = onValue(ref(db, chatPath), (snapshot) => {
         box.innerHTML = "";
         const data = snapshot.val();
         const entries = data ? Object.entries(data) : [];
-        const prevCount = latestChatCount;
-        latestChatCount = entries.length;
 
-        if (activeTabName === "chat") {
-          seenChatCount = latestChatCount;
+        if (activeChatRoom === "global") {
+          latestChatCount = entries.length;
+          if (activeTabName === "chat") {
+            seenChatCount = latestChatCount;
+          }
+          refreshNotifBadges();
         }
-        refreshNotifBadges();
 
-        if (chatFirstLoadDone && entries.length > prevCount) {
+        if (roomInitialized && entries.length > prevRoomCount) {
           const [, newestMsg] = entries[entries.length - 1];
           const isOwnMsg = currentProfile && newestMsg?.senderEmail && newestMsg.senderEmail === currentProfile.email;
           if (!isOwnMsg && newestMsg?.text) {
+            const roomTag = activeChatRoom === "private"
+              ? "🔒 Özel Sohbet"
+              : activeChatRoom === "players"
+                ? "⚽ Oyuncu Sohbeti"
+                : "💬 Global Sohbet";
             triggerTopNotification(
-              `💬 ${newestMsg.sender || "Oyuncu"} mesaj attı`,
+              `${roomTag} • ${newestMsg.sender || "Oyuncu"}`,
               newestMsg.text,
               "chat"
             );
           }
         }
+        roomInitialized = true;
+        prevRoomCount = entries.length;
         chatFirstLoadDone = true;
 
         if (!entries.length) {
-          box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz mesaj yok. İlk mesajı sen yaz!</p>';
+          box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Bu odada henüz mesaj yok. İlk mesajı sen yaz!</p>';
           return;
         }
+
         entries.forEach(([key, m]) => {
+          const isOwn = currentProfile && m.senderEmail === currentProfile.email;
           const div = document.createElement("div");
-          div.className = `msg ${m.isAdmin ? "admin-msg" : ""}`;
+          div.className = `msg ${m.isAdmin ? "admin-msg" : ""} ${isOwn ? "own-msg" : ""}`;
           const quoteHtml = m.replyTo?.text
             ? `<div class="msg-quote">↩️ <strong>${escapeHtml(m.replyTo.sender || "Üye")}:</strong> ${escapeHtml(m.replyTo.text)}</div>`
             : "";
 
+          const rankTag = m.senderRank ? ` [${escapeHtml(m.senderRank)}]` : "";
           div.innerHTML = `
             <div class="msg-head">
-              <span>${m.isAdmin ? "🛡️ ADMİN • " : ""}${escapeHtml(m.sender)} • ${m.time || ""}</span>
+              <span>${m.isAdmin ? "🛡️ ADMİN • " : ""}${escapeHtml(m.sender)}${rankTag} • ${m.time || ""}</span>
               <span class="msg-actions-slot"></span>
             </div>
             ${quoteHtml}
@@ -2061,7 +2388,7 @@
           repBtn.addEventListener("click", () => startReplyToMessage(m.sender || "Üye", m.text || ""));
           actionSlot.appendChild(repBtn);
 
-          if (isAdmin) {
+          if (isAdmin || isOwn) {
             const delBtn = document.createElement("button");
             delBtn.type = "button";
             delBtn.className = "btn btn-danger";
@@ -2069,7 +2396,7 @@
             delBtn.style.fontSize = "0.64rem";
             delBtn.style.marginLeft = "4px";
             delBtn.textContent = "Sil";
-            delBtn.addEventListener("click", () => remove(ref(db, `messages/${key}`)));
+            delBtn.addEventListener("click", () => remove(ref(db, `${chatPath}/${key}`)));
             actionSlot.appendChild(delBtn);
           }
           box.appendChild(div);
@@ -2253,7 +2580,7 @@
       showStatus("globalNotice", "Kadro güncellendi.", "success");
     });
 
-    /* MAÇLAR + KATILIM + EKSİK KADRO UYARISI + SKOR + MAÇIN ADAMI */
+    /* MAÇLAR + KATILIM + EKSİK KADRO UYARISI + SÜRE BİTTİ ("Bitti") + MVP DEVAM */
     document.getElementById("matchForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
@@ -2265,6 +2592,7 @@
         title,
         info,
         score: "",
+        expired: false,
         responses: {},
         mvpVotes: {}
       });
@@ -2283,10 +2611,10 @@
         }
         Object.entries(data).reverse().forEach(([key, m]) => {
           const resp = m.responses || {};
-          const comingEntries = Object.entries(resp).filter(([, v]) => v === "Geliyorum");
-          const coming = comingEntries.length;
+          const coming = Object.values(resp).filter((v) => v === "Geliyorum").length;
           const maybe = Object.values(resp).filter((v) => v === "Belki").length;
           const out = Object.values(resp).filter((v) => v === "Gelemiyorum").length;
+          const isExpired = Boolean(m.expired);
 
           const missingCount = Math.max(0, 9 - coming);
           const squadStatusText = missingCount > 0
@@ -2302,14 +2630,24 @@
           const sortedMvp = Object.entries(voteCounts).sort((a, b) => b[1] - a[1]);
           const leaderMvp = sortedMvp.length ? `${sortedMvp[0][0]} (${sortedMvp[0][1]} oy)` : "Henüz oy yok";
 
+          const mySafeKey = currentProfile?.email ? currentProfile.email.replace(/[.#$/[\]]/g, "_") : "";
+          const myMvpChoice = mySafeKey ? (mvpVotes[mySafeKey] || "") : "";
+
+          const statusPillHtml = isExpired
+            ? `<span class="pill pill-red">Bitti</span>`
+            : `<span class="pill pill-green">Aktif</span>`;
+
           const card = document.createElement("article");
           card.className = "info-card";
           card.innerHTML = `
-            <h3>${escapeHtml(m.title)}</h3>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <h3>${escapeHtml(m.title)}</h3>
+              ${statusPillHtml}
+            </div>
             <p>${escapeHtml(m.info)}</p>
             <div class="score-box">
               <div><strong>⚽ Maç Skoru:</strong> ${m.score ? escapeHtml(m.score) : "Henüz girilmedi"}</div>
-              <div style="margin-top:4px; color:#fde68a;"><strong>🏅 Maçın Adamı:</strong> ${escapeHtml(leaderMvp)}</div>
+              <div style="margin-top:4px; color:#fde68a;"><strong>🏅 Maçın Adamı (Oylama Açık):</strong> ${escapeHtml(leaderMvp)}</div>
             </div>
             <div style="font-size:0.74rem; color:${missingCount > 0 ? "#fde68a" : "#86efac"}; font-weight:700;">
               ${escapeHtml(squadStatusText)}
@@ -2318,8 +2656,8 @@
               ✅ Geliyorum: <strong>${coming}</strong> • 🤔 Belki: <strong>${maybe}</strong> • ❌ Yok: <strong>${out}</strong>
             </div>
             <div class="rsvp-row"></div>
-            <div class="mvp-row"></div>
-            <div class="admin-score-slot"></div>
+            <div class="mvp-box"></div>
+            <div class="admin-score-slot" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
             <div class="info-meta"><span>Kadro Katılım & MVP</span></div>
           `;
 
@@ -2327,10 +2665,11 @@
           ["Geliyorum", "Belki", "Gelemiyorum"].forEach((stateLabel) => {
             const b = document.createElement("button");
             b.type = "button";
+            b.disabled = isExpired;
             b.className = stateLabel === "Geliyorum" ? "btn btn-success mini-btn" : stateLabel === "Gelemiyorum" ? "btn btn-danger mini-btn" : "btn btn-ghost mini-btn";
-            b.textContent = stateLabel;
+            b.textContent = isExpired ? `${stateLabel} (Bitti)` : stateLabel;
             b.addEventListener("click", async () => {
-              if (!currentProfile) return;
+              if (!currentProfile || isExpired) return;
               const safeKey = currentProfile.email.replace(/[.#$/[\]]/g, "_");
               await update(ref(db, `matches/${key}/responses`), {
                 [safeKey]: stateLabel
@@ -2339,35 +2678,66 @@
             rsvpRow.appendChild(b);
           });
 
-          const mvpRow = card.querySelector(".mvp-row");
-          const candidateNames = currentSquad.map((p) => p.name).filter(Boolean).slice(0, 6);
-          if (candidateNames.length) {
-            const label = document.createElement("span");
-            label.style.fontSize = "0.68rem";
-            label.style.color = "var(--silver-muted)";
-            label.style.width = "100%";
-            label.textContent = "Maçın Adamı Oy Ver:";
-            mvpRow.appendChild(label);
+          // MVP oylaması program "Bitti" olsa bile devam eder (seçim kutusu + oy ver)
+          const mvpBox = card.querySelector(".mvp-box");
+          const mvpLabel = document.createElement("span");
+          mvpLabel.style.fontSize = "0.72rem";
+          mvpLabel.style.color = "#fde68a";
+          mvpLabel.style.fontWeight = "700";
+          mvpLabel.textContent = "🏅 Maçın Adamı Oyu:";
+          mvpBox.appendChild(mvpLabel);
 
-            candidateNames.forEach((cand) => {
-              const vb = document.createElement("button");
-              vb.type = "button";
-              vb.className = "btn btn-ghost mini-btn";
-              vb.textContent = `🏅 ${cand}`;
-              vb.addEventListener("click", async () => {
-                if (!currentProfile) return;
-                const safeKey = currentProfile.email.replace(/[.#$/[\]]/g, "_");
-                await update(ref(db, `matches/${key}/mvpVotes`), {
-                  [safeKey]: cand
-                });
-                showStatus("globalNotice", `"${cand}" için Maçın Adamı oyun kaydedildi.`, "success");
-              });
-              mvpRow.appendChild(vb);
+          const mvpSelect = document.createElement("select");
+          mvpSelect.style.width = "auto";
+          mvpSelect.style.flex = "1";
+          mvpSelect.style.minWidth = "140px";
+          mvpSelect.style.padding = "5px 8px";
+          mvpSelect.style.fontSize = "0.75rem";
+          const emptyOpt = document.createElement("option");
+          emptyOpt.value = "";
+          emptyOpt.textContent = "Oyuncu seç...";
+          mvpSelect.appendChild(emptyOpt);
+
+          currentSquad.forEach((p) => {
+            if (!p.name) return;
+            const op = document.createElement("option");
+            op.value = p.name;
+            op.textContent = `#${p.number} ${p.name}`;
+            if (myMvpChoice === p.name) op.selected = true;
+            mvpSelect.appendChild(op);
+          });
+          mvpBox.appendChild(mvpSelect);
+
+          const mvpSaveBtn = document.createElement("button");
+          mvpSaveBtn.type = "button";
+          mvpSaveBtn.className = "btn btn-gold mini-btn";
+          mvpSaveBtn.textContent = "Oy Ver";
+          mvpSaveBtn.addEventListener("click", async () => {
+            if (!currentProfile || !mvpSelect.value) {
+              showStatus("globalNotice", "Önce Maçın Adamı için bir oyuncu seç.", "error");
+              return;
+            }
+            const safeKey = currentProfile.email.replace(/[.#$/[\]]/g, "_");
+            await update(ref(db, `matches/${key}/mvpVotes`), {
+              [safeKey]: mvpSelect.value
             });
-          }
+            showStatus("globalNotice", `"${mvpSelect.value}" için Maçın Adamı oyun kaydedildi.`, "success");
+          });
+          mvpBox.appendChild(mvpSaveBtn);
 
           if (isAdmin) {
             const scoreSlot = card.querySelector(".admin-score-slot");
+
+            const expireBtn = document.createElement("button");
+            expireBtn.type = "button";
+            expireBtn.className = isExpired ? "btn btn-ghost mini-btn" : "btn btn-danger mini-btn";
+            expireBtn.textContent = isExpired ? "Süreyi Aç" : "⏱️ Süre Doldu (Bitti)";
+            expireBtn.addEventListener("click", async () => {
+              await update(ref(db, `matches/${key}`), { expired: !isExpired });
+              showStatus("globalNotice", !isExpired ? "Program süresi bitti (Bitti) olarak işaretlendi. MVP oylaması açık." : "Program tekrar aktif yapıldı.", "success");
+            });
+            scoreSlot.appendChild(expireBtn);
+
             const scoreBtn = document.createElement("button");
             scoreBtn.type = "button";
             scoreBtn.className = "btn btn-gold mini-btn";
@@ -2394,7 +2764,59 @@
       });
     }
 
-    /* GAZETE / HABERLER (JPG / GÖRSEL YÜKLEME + BİREBİR DÜZEN) */
+    /* FİKSTÜR (MİSAFİR HARİÇ HERKES GÖRÜR) */
+    document.getElementById("fixtureForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const title = document.getElementById("fixtureMatchTitle").value.trim();
+      const dateInfo = document.getElementById("fixtureMatchDate").value.trim();
+      if (!title || !dateInfo) return;
+
+      await push(ref(db, "fixture"), {
+        title,
+        dateInfo,
+        createdAt: new Date().toLocaleDateString("tr-TR")
+      });
+      e.target.reset();
+      showStatus("globalNotice", "Karşılaşma fikstüre eklendi.", "success");
+    });
+
+    function listenFixture() {
+      onValue(ref(db, "fixture"), (snapshot) => {
+        const container = document.getElementById("fixtureContent");
+        if (!container) return;
+        container.innerHTML = "";
+        const data = snapshot.val();
+        if (!data) {
+          container.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz fikstür maçı eklenmemiş.</p>';
+          return;
+        }
+        Object.entries(data).forEach(([key, f], idx) => {
+          const card = document.createElement("article");
+          card.className = "info-card";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span class="pill pill-blue">${idx + 1}. Maç</span>
+              <span style="font-size:0.7rem; color:var(--silver-muted);">${escapeHtml(f.createdAt || "")}</span>
+            </div>
+            <h3>${escapeHtml(f.title)}</h3>
+            <p>📅 ${escapeHtml(f.dateInfo)}</p>
+            <div class="info-meta"><span>Resmi Kulüp Fikstürü</span></div>
+          `;
+          if (isAdmin) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-danger mini-btn";
+            delBtn.textContent = "Sil";
+            delBtn.addEventListener("click", () => remove(ref(db, `fixture/${key}`)));
+            card.querySelector(".info-meta").appendChild(delBtn);
+          }
+          container.appendChild(card);
+        });
+      });
+    }
+
+    /* GAZETE / HABERLER (JPG / GÖRSEL + BİREBİR DÜZEN + HERKESTE TEK EMOJİ TEPKİ) */
     function compressImageToDataUrl(file, maxWidth = 820, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2450,6 +2872,7 @@
         title,
         body,
         image: finalImage,
+        reactions: {},
         author: currentProfile.name,
         authorEmail: currentProfile.email,
         date: new Date().toLocaleString("tr-TR")
@@ -2492,6 +2915,9 @@
           grid.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz gazete haberi paylaşılmamış.</p>';
           return;
         }
+
+        const myKey = currentProfile?.email ? currentProfile.email.replace(/[.#$/[\]]/g, "_") : "";
+
         entries.reverse().forEach(([key, item]) => {
           const card = document.createElement("article");
           card.className = "newspaper-card";
@@ -2499,14 +2925,43 @@
             ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.title)}" class="news-img" onerror="this.style.display='none'" />`
             : "";
 
+          const reactionsMap = item.reactions || {};
+          const myChosenEmoji = myKey ? (reactionsMap[myKey] || "") : "";
+          const emojiCounts = {};
+          NEWS_EMOJIS.forEach((em) => { emojiCounts[em] = 0; });
+          Object.values(reactionsMap).forEach((em) => {
+            if (emojiCounts[em] !== undefined) {
+              emojiCounts[em] += 1;
+            }
+          });
+
           card.innerHTML = `
             ${imgHtml}
             <div class="newspaper-title">${escapeHtml(item.title)}</div>
             <div class="newspaper-body">${escapeHtml(item.body)}</div>
+            <div class="reaction-bar"></div>
             <div class="info-meta">
               <span>${escapeHtml(item.author || "Admin")} • ${escapeHtml(item.date || "")}</span>
             </div>
           `;
+
+          const reactionBar = card.querySelector(".reaction-bar");
+          NEWS_EMOJIS.forEach((em) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isSelected = myChosenEmoji === em;
+            btn.className = `emoji-btn ${isSelected ? "selected" : ""}`;
+            btn.textContent = `${em} ${emojiCounts[em]}`;
+            btn.title = isSelected ? "Tepkini kaldır" : "Bu habere tek emoji ile tepki ver";
+            btn.addEventListener("click", async () => {
+              if (!myKey) return;
+              // Her kullanıcı bu haberde yalnızca tek bir emoji seçebilir
+              const nextEmoji = isSelected ? null : em;
+              await set(ref(db, `news/${key}/reactions/${myKey}`), nextEmoji);
+            });
+            reactionBar.appendChild(btn);
+          });
+
           if (isAdmin) {
             const delBtn = document.createElement("button");
             delBtn.type = "button";
@@ -2520,7 +2975,7 @@
       });
     }
 
-    /* ADMİN ONAY + MAİL TAKİBİ + BAN + SİSTEMDEN ÇIKARMA */
+    /* ADMİN ONAY + RÜTBE PANELİ + MAİL TAKİBİ + BAN + SİSTEMDEN ÇIKARMA */
     window.clearAllChat = async () => {
       if (!isAdmin) return;
       await remove(ref(db, "messages"));
@@ -2530,17 +2985,52 @@
     function listenUsersForAdmin() {
       onValue(ref(db, "users"), (snapshot) => {
         const list = document.getElementById("adminUsersList");
+        const rankList = document.getElementById("adminRankList");
         list.innerHTML = "";
+        if (rankList) rankList.innerHTML = "";
         const data = snapshot.val();
         if (!data) return;
 
         Object.entries(data).forEach(([uid, u]) => {
           const isMainAdmin = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+          const currentRank = getUserRank(u, isMainAdmin);
           const isMailVerified = isMainAdmin ? true : u.emailVerified === true;
           const isApproved = isMainAdmin ? true : u.approved === true;
           const isBanned = !isMainAdmin && u.banned === true;
           const mailSent = isMainAdmin ? true : u.welcomeMailSent === true;
 
+          // EK RÜTBE (RANK) PANELİ SATIRI
+          if (rankList) {
+            const rRow = document.createElement("div");
+            rRow.className = "list-row";
+            rRow.innerHTML = `
+              <div>
+                <strong style="color:#fff;">${escapeHtml(u.name)}</strong>
+                <div style="font-size:0.68rem; color:#fde68a;">Mevcut Rütbe: ${escapeHtml(currentRank)}</div>
+              </div>
+            `;
+            const selectEl = document.createElement("select");
+            selectEl.style.width = "auto";
+            selectEl.style.padding = "5px 8px";
+            selectEl.style.fontSize = "0.75rem";
+            selectEl.disabled = isMainAdmin;
+            RANKS.forEach((rk) => {
+              const op = document.createElement("option");
+              op.value = rk;
+              op.textContent = rk;
+              if (rk === currentRank) op.selected = true;
+              selectEl.appendChild(op);
+            });
+            selectEl.addEventListener("change", async () => {
+              const chosenRank = selectEl.value;
+              await update(ref(db, `users/${uid}`), { rank: chosenRank });
+              showStatus("globalNotice", `${u.name} kullanıcısının rütbesi "${chosenRank}" olarak güncellendi.`, "success");
+            });
+            rRow.appendChild(selectEl);
+            rankList.appendChild(rRow);
+          }
+
+          // ANA ÜYE KONTROL SATIRI
           const row = document.createElement("div");
           row.className = "list-row";
 
@@ -2553,6 +3043,8 @@
             : isApproved
               ? `<span class="pill pill-green">Onaylandı</span>`
               : `<span class="pill pill-gold">Onaylanmadı</span>`;
+
+          const rankBadgeHtml = `<span class="pill pill-blue">Rütbe: ${escapeHtml(currentRank)}</span>`;
 
           const sentBadgeHtml = mailSent
             ? `<span class="pill pill-green">Hoş Geldin Maili: Gitti</span>`
@@ -2570,6 +3062,7 @@
               <div style="font-size:0.68rem; color:var(--silver-muted);">${escapeHtml(u.email)} • ${escapeHtml(u.phone || "Telefon Yok")}</div>
               ${extraCardText ? `<div style="font-size:0.68rem; color:#7dd3fc; margin-top:2px;">🪪 ${escapeHtml(extraCardText)}</div>` : ""}
               <div class="status-line">
+                ${rankBadgeHtml}
                 ${mailBadgeHtml}
                 ${clubBadgeHtml}
                 ${sentBadgeHtml}
