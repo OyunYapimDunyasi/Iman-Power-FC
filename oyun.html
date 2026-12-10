@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>İMAN POWER FC | Altın Ayak & Falso Görevleri</title>
+  <title>İMAN POWER FC | 3D Frikik & Falso Arenası</title>
   <style>
     :root {
-      --bg-dark: #030812;
-      --bg-panel: rgba(9, 19, 36, 0.94);
-      --bg-card: rgba(16, 32, 58, 0.88);
-      --bg-input: rgba(11, 24, 45, 0.96);
+      --bg-dark: #020611;
+      --bg-panel: rgba(8, 17, 34, 0.95);
+      --bg-input: rgba(11, 24, 46, 0.96);
       --silver: #e2e8f0;
       --silver-muted: #94a3b8;
       --accent: #38bdf8;
@@ -29,12 +28,94 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.17), transparent 40%),
-        linear-gradient(180deg, #061124 0%, var(--bg-dark) 100%);
+        radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.25), transparent 48%),
+        linear-gradient(180deg, #050f22 0%, var(--bg-dark) 100%);
       color: var(--silver);
       min-height: 100dvh;
       overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* İMAN POWER FC GİRİŞ ANİMASYONU */
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at center, #0c1f42 0%, #020611 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .intro-splash.fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .crest-ring {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crest-ring::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--gold);
+      border-right-color: var(--accent);
+      animation: spinRing 1.35s linear infinite;
+    }
+
+    .intro-logo {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.45);
+      animation: pulseLogo 1.4s ease-in-out infinite alternate;
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(56, 189, 248, 0.45);
+      animation: riseText 0.8s ease forwards;
+    }
+
+    .intro-sub {
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseLogo {
+      from { transform: scale(0.97); }
+      to { transform: scale(1.04); }
+    }
+
+    @keyframes riseText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .badge-top {
@@ -51,9 +132,6 @@
       font-weight: 800;
     }
 
-    .hidden { display: none !important; }
-
-    /* GİRİŞ EKRANI */
     .auth-wrap {
       min-height: 100dvh;
       display: flex;
@@ -78,30 +156,23 @@
     }
 
     .auth-logo {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
       margin-bottom: 8px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
     }
 
-    .auth-head h1 {
-      font-size: 1.2rem;
-      color: #fff;
-      letter-spacing: 1px;
-    }
-
-    .auth-head p {
-      font-size: 0.78rem;
-      color: var(--silver-muted);
-      margin-top: 4px;
-    }
+    .auth-head h1 { font-size: 1.15rem; color: #fff; letter-spacing: 0.8px; }
+    .auth-head p { font-size: 0.78rem; color: var(--silver-muted); margin-top: 4px; }
 
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 0.75rem; color: var(--silver-muted); margin-bottom: 4px; }
 
-    input {
+    input[type="email"],
+    input[type="password"] {
       width: 100%;
       padding: 9px 11px;
       border-radius: 8px;
@@ -127,7 +198,6 @@
     .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-full { width: 100%; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
     .btn-gold { background: linear-gradient(135deg, #d97706, var(--gold)); color: #09111e; }
     .btn-ghost { background: var(--bg-input); border: 1px solid var(--border); color: var(--silver); }
     .btn-danger { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fecaca; }
@@ -141,11 +211,9 @@
     }
     .status-msg.show { display: block; }
     .status-msg.error { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fecaca; }
-    .status-msg.success { background: rgba(34, 197, 94, 0.2); border: 1px solid var(--success); color: #bbf7d0; }
 
-    /* OYUN ALANI */
     .game-shell {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 12px 12px 24px;
     }
@@ -154,7 +222,7 @@
       background: rgba(8, 17, 33, 0.95);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 14px 10px 76px;
+      padding: 10px 14px 10px 92px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -253,7 +321,7 @@
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.35);
-      background: #14532d;
+      background: #0d2a1b;
       touch-action: none;
     }
 
@@ -269,10 +337,10 @@
       top: 16%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(5, 13, 28, 0.92);
+      background: rgba(5, 13, 28, 0.95);
       border: 1px solid var(--gold);
       color: #fff;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 900;
@@ -281,7 +349,7 @@
       opacity: 0;
       transition: opacity 0.25s ease;
       white-space: nowrap;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
     }
 
     .shot-overlay-msg.show { opacity: 1; }
@@ -297,7 +365,7 @@
       padding: 10px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .controls-row { grid-template-columns: 1fr; }
     }
 
@@ -313,11 +381,6 @@
       color: #7dd3fc;
       display: flex;
       justify-content: space-between;
-    }
-
-    .move-btns {
-      display: flex;
-      gap: 6px;
     }
 
     .leader-row {
@@ -340,14 +403,22 @@
   </style>
 </head>
 <body>
-  <div class="badge-top">🎮 İMAN POWER FC • OYUN v1</div>
+  <!-- İMAN POWER FC GİRİŞ ANİMASYONU -->
+  <div id="introSplash" class="intro-splash">
+    <div class="crest-ring">
+      <img src="logo.jpeg" alt="İman Power FC" class="intro-logo" onerror="this.style.display='none'" />
+    </div>
+    <div class="intro-title">İMAN POWER FC</div>
+    <div class="intro-sub">3D Frikik & Falso Arenası</div>
+  </div>
 
-  <!-- KARARGAH HESABIYLA GİRİŞ -->
+  <div class="badge-top">🎮 OYUN v4 • 3D ARENA</div>
+
   <div id="authScreen" class="auth-wrap">
     <div class="auth-card">
       <div class="auth-head">
         <img src="logo.jpeg" alt="İman Power FC" class="auth-logo" onerror="this.style.display='none'" />
-        <h1>ALTIN AYAK & FALSO GÖREVLERİ</h1>
+        <h1>İMAN POWER FC • 3D FRİKİK</h1>
         <p>Karargah Gmail ve şifrenle giriş yap, puanların hesabına kaydedilsin!</p>
       </div>
 
@@ -366,11 +437,10 @@
     </div>
   </div>
 
-  <!-- OYUN EKRANI -->
   <div id="gameScreen" class="game-shell hidden">
     <header class="topbar">
       <div>
-        <strong style="color:#fff; font-size:0.95rem;">🦅 İMAN POWER FC — FALSOLU ŞUT ARENASI</strong>
+        <strong style="color:#fff; font-size:0.95rem;">🦅 İMAN POWER FC — 3D FALSO & FRİKİK ARENASI</strong>
         <div id="playerHeaderSub" style="font-size:0.72rem; color:var(--silver-muted);">Oyuncu</div>
       </div>
 
@@ -383,66 +453,56 @@
     </header>
 
     <div class="game-grid">
-      <!-- SOL: SAHA VE KONTROLLER -->
       <section class="panel">
         <div class="missions-bar" id="missionsBar"></div>
 
         <div class="mission-banner">
           <div>
-            <strong id="missionTitle" style="color:#fff;">1. Görev: Ceza Sahası Plase</strong>
+            <strong id="missionTitle" style="color:#fff;">1. Görev: Baraj Üstü Plase</strong>
             <div id="missionDesc" style="font-size:0.74rem; color:var(--silver-muted); margin-top:2px;">
-              Topu konumlandır, falso ver ve kaleciyi avla!
+              Topun üzerinden çektiğin ok hangi yöne bakıyorsa top o tarafa gider. Yükseklik ve falsoyu ayarla!
             </div>
           </div>
-          <span class="pill pill-gold" id="missionTargetPill">Hedef: 1 Gol</span>
+          <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.72rem;" id="resetBallBtn">🔄 Sıfırla</button>
         </div>
 
         <div class="canvas-wrap">
-          <canvas id="pitchCanvas" width="760" height="500"></canvas>
+          <canvas id="pitchCanvas" width="780" height="520"></canvas>
           <div id="shotOverlayMsg" class="shot-overlay-msg">GOOOOL! +150 PUAN</div>
         </div>
 
         <div class="controls-row">
           <div class="control-box">
             <div class="control-title">
-              <span>1. Ceza Sahası Konumu (← / → Tuşları)</span>
-              <span id="posPercentLabel">Orta</span>
+              <span>Top Yüksekliği (Aşırma / 3D Z)</span>
+              <span id="heightValueLabel">28 (Orta Yükseklik)</span>
             </div>
-            <div class="move-btns">
-              <button type="button" class="btn btn-ghost" style="flex:1;" id="moveLeftBtn">⬅️ Sola Kaydır</button>
-              <button type="button" class="btn btn-ghost" style="flex:1;" id="moveRightBtn">Sağa Kaydır ➡️</button>
-            </div>
+            <input type="range" id="heightSlider" min="8" max="62" value="28" step="1" />
           </div>
 
           <div class="control-box">
             <div class="control-title">
-              <span>2. Falso (Kavis) Ayarı</span>
+              <span>Falso (Kavis) Ayarı</span>
               <span id="curveValueLabel">0 (Düz Şut)</span>
             </div>
-            <input type="range" id="curveSlider" min="-100" max="100" value="0" step="5" />
+            <input type="range" id="curveSlider" min="-100" max="100" value="0" step="2" />
           </div>
-        </div>
-
-        <div style="margin-top:8px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.74rem; color:var(--silver-muted);">
-          <span>💡 <strong>İpucu:</strong> Topun üzerine basılı tutup hedefe doğru çek ve bırak! 90'a ve falsolu atışlara ekstra puan verilir.</span>
-          <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.73rem;" id="resetBallBtn">🔄 Topu Sıfırla</button>
         </div>
       </section>
 
-      <!-- SAĞ: PUAN TABLOSU & LİDERLİK -->
       <aside class="panel">
         <h3 style="font-size:0.92rem; color:var(--gold); margin-bottom:6px;">🏆 Karargah Oyun Liderliği</h3>
         <p style="font-size:0.73rem; color:var(--silver-muted); margin-bottom:10px;">
-          Tüm puanlar Firebase hesabına otomatik kaydedilir.
+          Puanlar Firebase hesabına otomatik kaydedilir.
         </p>
         <div id="leaderboardList"></div>
 
         <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.74rem; color:var(--silver);">
-          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Puan Sistemi</strong>
-          • Normal Gol: <strong>+100 Puan</strong><br/>
-          • Falsolu Gol: <strong>+150 Puan</strong><br/>
-          • 90 (Köşe) + Falso: <strong>+250 Puan</strong><br/>
-          • Seri Bonusu: Her üst üste golde <strong>+25 Puan</strong>
+          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Kurallar & Puanlar</strong>
+          • <strong>Ok Yönü:</strong> Çektiğin okun gösterdiği noktaya gider.<br/>
+          • <strong>Yükseklik:</strong> Barajı aşmak için yükselt, üst direğe dikkat et.<br/>
+          • <strong>Kaleci:</strong> Şut gelene kadar sabit durur, şut gelince atlar.<br/>
+          • <strong>Puanlar:</strong> Gol <strong>+100</strong> • Falso <strong>+150</strong> • 90 + Falso <strong>+250</strong>
         </div>
       </aside>
     </div>
@@ -459,10 +519,17 @@
       getDatabase,
       ref,
       get,
-      set,
       update,
       onValue
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const splash = document.getElementById("introSplash");
+      setTimeout(() => {
+        splash.classList.add("fade-out");
+        setTimeout(() => splash.remove(), 600);
+      }, 1300);
+    });
 
     const firebaseConfig = {
       apiKey: "AIzaSyC5C-gWanzz8nuxipdISUELcpbTDMG7Gx0",
@@ -479,77 +546,109 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    // DÜZGÜN 3D PERSPEKTİF KOORDİNAT SİSTEMİ
+    // depth: 0.12 (kale çizgisi) -> 0.96 (ön ceza sahası önü)
+    const CENTER_X = 390;
+    const GOAL_DEPTH = 0.12;
+    const GOAL_HALF_WIDTH = 86;
+    const GOAL_HEIGHT_3D = 40;
+    const WALL_HEIGHT_3D = 26;
+
+    function project3D(worldX, depth, heightZ = 0) {
+      const t = Math.max(0, Math.min(1, (depth - GOAL_DEPTH) / (1 - GOAL_DEPTH)));
+      const scale = 0.44 + t * 0.56;
+      const groundY = 92 + Math.pow(t, 0.88) * 395;
+      const screenX = CENTER_X + worldX * scale;
+      const screenY = groundY - heightZ * scale;
+      return { x: screenX, y: screenY, groundY, scale };
+    }
+
+    function unprojectGround(screenX, screenY) {
+      // Ekran koordinatından en yakın saha derinliğini ve worldX değerini bul
+      let bestDepth = 0.25;
+      let bestDiff = Infinity;
+      for (let d = GOAL_DEPTH; d <= 1.0; d += 0.01) {
+        const p = project3D(0, d, 0);
+        const diff = Math.abs(p.groundY - screenY);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestDepth = d;
+        }
+      }
+      const pAtD = project3D(0, bestDepth, 0);
+      const worldX = (screenX - CENTER_X) / pAtD.scale;
+      return { worldX, depth: bestDepth };
+    }
+
     const MISSIONS = [
       {
         id: 1,
         short: "1. Görev",
-        title: "1. Görev: Ceza Sahası Plase",
-        desc: "Ceza yayı önünden konum seç, falso verip kaleciyi ters köşeye yatır.",
-        ballY: 365,
-        minX: 210,
-        maxX: 550,
-        startX: 380,
-        gkSpeed: 3.1,
-        gkReaction: 0.055,
-        wall: []
+        title: "1. Görev: Baraj Üstü Plase",
+        desc: "Okun gösterdiği köşeye nişan al, yüksekliği barajı aşacak şekilde ayarla ve kaleciyi avla.",
+        ballWorldX: 0,
+        ballDepth: 0.74,
+        keeperDiveCap: 32,
+        keeperSpeed: 0.048,
+        wall: [{ worldX: 0, depth: 0.45 }]
       },
       {
         id: 2,
         short: "2. Görev",
-        title: "2. Görev: Çapraz Falso Vuruşu",
-        desc: "Sol çapraz bölgeden iç veya dış falso vererek uzak köşeyi bul.",
-        ballY: 385,
-        minX: 155,
-        maxX: 320,
-        startX: 215,
-        gkSpeed: 3.6,
-        gkReaction: 0.068,
-        wall: []
+        title: "2. Görev: Sol Çapraz Falso",
+        desc: "Sol çaprazdan oku sağ köşeye çek, falso ver ve atlayan kalecinin yanından ağlara gönder.",
+        ballWorldX: -95,
+        ballDepth: 0.78,
+        keeperDiveCap: 36,
+        keeperSpeed: 0.055,
+        wall: [
+          { worldX: -48, depth: 0.47 },
+          { worldX: -20, depth: 0.47 }
+        ]
       },
       {
         id: 3,
         short: "3. Görev",
-        title: "3. Görev: Tekli Baraj Üstü",
-        desc: "Önündeki savunma oyuncusunun yanından falsolu kavisle topu ağlara gönder.",
-        ballY: 405,
-        minX: 200,
-        maxX: 560,
-        startX: 380,
-        gkSpeed: 4.0,
-        gkReaction: 0.075,
-        wall: [{ offsetX: 0, offsetY: -115, r: 16 }]
+        title: "3. Görev: 3 Kişilik Duvar",
+        desc: "3 kişilik barajın üstünden kavisli vur; üst direğin altında kalmaya dikkat et!",
+        ballWorldX: 10,
+        ballDepth: 0.82,
+        keeperDiveCap: 40,
+        keeperSpeed: 0.062,
+        wall: [
+          { worldX: -18, depth: 0.49 },
+          { worldX: 10, depth: 0.49 },
+          { worldX: 38, depth: 0.49 }
+        ]
       },
       {
         id: 4,
         short: "4. Görev",
-        title: "4. Görev: Çift Baraj & Refleks Kaleci",
-        desc: "İki kişilik barajı falsoyla dolan ve hızlı kaleciyi avla.",
-        ballY: 422,
-        minX: 190,
-        maxX: 570,
-        startX: 430,
-        gkSpeed: 4.5,
-        gkReaction: 0.088,
+        title: "4. Görev: Sağ Çapraz Ters Falso",
+        desc: "Sağ çaprazdan sola falso vererek kaleciyi ters köşede bırak.",
+        ballWorldX: 95,
+        ballDepth: 0.78,
+        keeperDiveCap: 44,
+        keeperSpeed: 0.068,
         wall: [
-          { offsetX: -22, offsetY: -125, r: 16 },
-          { offsetX: 22, offsetY: -125, r: 16 }
+          { worldX: 22, depth: 0.47 },
+          { worldX: 50, depth: 0.47 }
         ]
       },
       {
         id: 5,
         short: "5. Görev",
-        title: "5. Görev: Şampiyonluk Frikik Finali",
-        desc: "25 metreden 3 kişilik baraj ve usta yapay zeka kaleciye karşı 90'ı bul!",
-        ballY: 445,
-        minX: 175,
-        maxX: 585,
-        startX: 380,
-        gkSpeed: 5.1,
-        gkReaction: 0.105,
+        title: "5. Görev: Final — 90'a Falso",
+        desc: "4 kişilik baraj ve refleks kaleci! Doğru yükseklik ve falsoyla 90'ı bul.",
+        ballWorldX: -15,
+        ballDepth: 0.86,
+        keeperDiveCap: 48,
+        keeperSpeed: 0.075,
         wall: [
-          { offsetX: -34, offsetY: -135, r: 16 },
-          { offsetX: 0, offsetY: -135, r: 16 },
-          { offsetX: 34, offsetY: -135, r: 16 }
+          { worldX: -45, depth: 0.52 },
+          { worldX: -17, depth: 0.52 },
+          { worldX: 11, depth: 0.52 },
+          { worldX: 39, depth: 0.52 }
         ]
       }
     ];
@@ -568,36 +667,41 @@
     let activeMissionId = 1;
     let streak = 0;
 
-    // FİZİK & CANVAS DURUMU
     const canvas = document.getElementById("pitchCanvas");
     const ctx = canvas.getContext("2d");
 
-    const GOAL_LEFT = 245;
-    const GOAL_RIGHT = 515;
-    const GOAL_LINE_Y = 64;
-    const GOAL_NET_TOP = 26;
+    const shooter = {
+      state: "idle",
+      worldX: -24,
+      depth: 0.88,
+      runProgress: 0,
+      kickSwing: 0
+    };
 
     const ball = {
-      x: 380,
-      y: 365,
+      worldX: 0,
+      depth: 0.74,
+      z: 0,
       vx: 0,
-      vy: 0,
+      vDepth: 0,
+      vz: 0,
       spin: 0,
-      r: 11,
       moving: false,
       trail: []
     };
 
     const keeper = {
-      x: 380,
-      y: 78,
-      w: 44,
-      h: 18,
-      diveOffset: 0
+      worldX: 0,
+      startWorldX: 0,
+      targetWorldX: 0,
+      diving: false,
+      diveProgress: 0,
+      diveDir: 0
     };
 
+    let pendingShot = null;
     let isAiming = false;
-    let aimCurrent = { x: 380, y: 260 };
+    let aimTarget = { x: 390, y: 120 };
     let overlayTimeout = null;
 
     function showAuthStatus(msg, type = "error") {
@@ -606,7 +710,6 @@
       el.className = `status-msg show ${type}`;
     }
 
-    // GİRİŞ
     document.getElementById("gameLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("gameLoginBtn");
@@ -712,51 +815,51 @@
       activeMissionId = m.id;
       document.getElementById("missionTitle").textContent = m.title;
       document.getElementById("missionDesc").textContent = m.desc;
-      document.getElementById("missionTargetPill").textContent = gameStats.completedMissions?.[m.id]
-        ? "✅ Görev Tamamlandı (Tekrar Oyna)"
-        : "Hedef: Kaleciyi Geç ve Gol At";
-      resetBallPosition(true);
+      resetRound();
       refreshHud();
     }
 
-    function resetBallPosition(resetX = false) {
+    function resetRound() {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
-      if (resetX) ball.x = m.startX;
-      ball.y = m.ballY;
+      ball.worldX = m.ballWorldX;
+      ball.depth = m.ballDepth;
+      ball.z = 0;
       ball.vx = 0;
-      ball.vy = 0;
+      ball.vDepth = 0;
+      ball.vz = 0;
       ball.spin = 0;
       ball.moving = false;
       ball.trail = [];
-      keeper.x = 380;
-      keeper.diveOffset = 0;
-      updatePosLabel();
+      pendingShot = null;
+
+      shooter.state = "idle";
+      shooter.worldX = m.ballWorldX - 24;
+      shooter.depth = Math.min(0.96, m.ballDepth + 0.11);
+      shooter.runProgress = 0;
+      shooter.kickSwing = 0;
+
+      keeper.worldX = 0;
+      keeper.startWorldX = 0;
+      keeper.targetWorldX = 0;
+      keeper.diving = false;
+      keeper.diveProgress = 0;
+      keeper.diveDir = 0;
+
+      const bP = project3D(ball.worldX, ball.depth, 0);
+      aimTarget = { x: bP.x, y: bP.y - 110 };
     }
 
-    function updatePosLabel() {
-      const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
-      const ratio = (ball.x - m.minX) / Math.max(1, m.maxX - m.minX);
-      const lbl = ratio < 0.35 ? "Sol Kanat" : ratio > 0.65 ? "Sağ Kanat" : "Ceza Yayı";
-      document.getElementById("posPercentLabel").textContent = lbl;
-    }
+    document.getElementById("resetBallBtn").addEventListener("click", () => resetRound());
 
-    function moveBallHorizontal(delta) {
-      if (ball.moving) return;
-      const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
-      ball.x = Math.min(m.maxX, Math.max(m.minX, ball.x + delta));
-      updatePosLabel();
-    }
+    const heightSlider = document.getElementById("heightSlider");
+    const curveSlider = document.getElementById("curveSlider");
 
-    document.getElementById("moveLeftBtn").addEventListener("click", () => moveBallHorizontal(-24));
-    document.getElementById("moveRightBtn").addEventListener("click", () => moveBallHorizontal(24));
-    document.getElementById("resetBallBtn").addEventListener("click", () => resetBallPosition(false));
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") moveBallHorizontal(-20);
-      if (e.key === "ArrowRight") moveBallHorizontal(20);
+    heightSlider.addEventListener("input", () => {
+      const h = Number(heightSlider.value);
+      const desc = h < 22 ? "Alçak" : h > 42 ? "Yüksek" : "Orta Yükseklik";
+      document.getElementById("heightValueLabel").textContent = `${h} (${desc})`;
     });
 
-    const curveSlider = document.getElementById("curveSlider");
     curveSlider.addEventListener("input", () => {
       const v = Number(curveSlider.value);
       document.getElementById("curveValueLabel").textContent =
@@ -769,75 +872,92 @@
       el.style.borderColor = color;
       el.classList.add("show");
       if (overlayTimeout) clearTimeout(overlayTimeout);
-      overlayTimeout = setTimeout(() => el.classList.remove("show"), 2000);
+      overlayTimeout = setTimeout(() => el.classList.remove("show"), 2100);
     }
 
-    // FAREYLE / PARMAKLA NİŞAN VE ŞUT
     function getCanvasCoords(evt) {
       const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
       return {
-        x: (evt.clientX - rect.left) * scaleX,
-        y: (evt.clientY - rect.top) * scaleY
+        x: ((evt.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((evt.clientY - rect.top) / rect.height) * canvas.height
       };
     }
 
+    // KULLANICI NEREYE ÇEKERSE OK O TARAFA GİDER
+    function buildShotFromTarget(targetScreenX, targetScreenY) {
+      const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
+      const ground = unprojectGround(targetScreenX, targetScreenY);
+
+      const depthSpan = Math.max(0.25, ball.depth - GOAL_DEPTH);
+      const steps = 44;
+      const vDepth = -(depthSpan / steps);
+
+      // Kullanıcının çektiği worldX hedefi
+      const aimedWorldX = Math.max(-210, Math.min(210, ground.worldX));
+      const curveVal = Number(curveSlider.value) / 100;
+      const spinAcc = curveVal * 0.14;
+
+      // Falso kavisinin kale çizgisine kadar toplam yatay sapması
+      const totalCurveShift = 0.5 * spinAcc * steps * steps;
+      const vx = (aimedWorldX - ball.worldX - totalCurveShift) / steps;
+
+      // Seçilen yükseklik (peakZ) ile parabolik dikey hız (vz)
+      const peakZ = Number(heightSlider.value);
+      const gravity = 0.22;
+      const vz = Math.sqrt(2 * gravity * peakZ);
+
+      // Kaleci başlangıç çizgisine göre atlar; sert falsolarda kaleci yanıltılabilir
+      const keeperGuess = Math.max(-75, Math.min(75, ball.worldX + vx * steps * 0.6));
+      const clampedKeeperTarget = Math.max(
+        -m.keeperDiveCap,
+        Math.min(m.keeperDiveCap, keeperGuess)
+      );
+
+      return { vx, vDepth, vz, gravity, spinAcc, clampedKeeperTarget, m };
+    }
+
     canvas.addEventListener("pointerdown", (e) => {
-      if (ball.moving) return;
+      if (shooter.state !== "idle" || ball.moving) return;
       const pt = getCanvasCoords(e);
-      const dist = Math.hypot(pt.x - ball.x, pt.y - ball.y);
-      if (dist <= 65 || pt.y < ball.y) {
-        isAiming = true;
-        aimCurrent = pt.y < ball.y - 20 ? pt : { x: pt.x, y: ball.y - 90 };
-      }
+      isAiming = true;
+      aimTarget = {
+        x: Math.min(755, Math.max(25, pt.x)),
+        y: Math.min(500, Math.max(25, pt.y))
+      };
     });
 
     canvas.addEventListener("pointermove", (e) => {
-      if (!isAiming || ball.moving) return;
+      if (!isAiming || shooter.state !== "idle") return;
       const pt = getCanvasCoords(e);
-      aimCurrent = {
-        x: Math.min(730, Math.max(30, pt.x)),
-        y: Math.min(ball.y - 25, Math.max(20, pt.y))
+      aimTarget = {
+        x: Math.min(755, Math.max(25, pt.x)),
+        y: Math.min(500, Math.max(25, pt.y))
       };
     });
 
     canvas.addEventListener("pointerup", () => {
-      if (!isAiming || ball.moving) return;
+      if (!isAiming || shooter.state !== "idle") return;
       isAiming = false;
-
-      const dx = aimCurrent.x - ball.x;
-      const dy = aimCurrent.y - ball.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 18) return;
-
-      const power = Math.min(14.5, Math.max(8.2, dist / 24));
-      const angle = Math.atan2(dy, dx);
-      const curveVal = Number(curveSlider.value);
-
-      // Falso verildiğinde başlangıç açısını hafif ters yöne ver ki top kavisle içeri dönsün
-      const curveLeadAngle = -(curveVal / 100) * 0.24;
-      ball.vx = Math.cos(angle + curveLeadAngle) * power;
-      ball.vy = Math.sin(angle + curveLeadAngle) * power;
-      ball.spin = (curveVal / 100) * 0.145;
-      ball.moving = true;
-      ball.trail = [];
+      pendingShot = buildShotFromTarget(aimTarget.x, aimTarget.y);
+      shooter.state = "running";
+      shooter.runProgress = 0;
     });
 
     async function handleShotFinished(isGoal, reasonText) {
       ball.moving = false;
+      shooter.state = "done";
       gameStats.shots += 1;
 
       if (isGoal) {
         const curveAbs = Math.abs(Number(curveSlider.value));
-        const isCorner = ball.x <= GOAL_LEFT + 44 || ball.x >= GOAL_RIGHT - 44;
+        const isCorner = Math.abs(ball.worldX) >= 48;
         let earned = 100;
         let label = "GOOOOL! +100 Puan";
 
-        if (curveAbs >= 35 && isCorner) {
+        if (curveAbs >= 40 && isCorner) {
           earned = 250;
           label = "🔥 90'A FALSOLU GOL! +250 Puan";
-        } else if (curveAbs >= 35) {
+        } else if (curveAbs >= 40) {
           earned = 150;
           label = "✨ FALSOLU GOL! +150 Puan";
         }
@@ -861,7 +981,7 @@
           if (activeMissionId < MISSIONS.length) {
             selectMission(activeMissionId + 1);
           } else {
-            resetBallPosition(false);
+            resetRound();
             refreshHud();
           }
         }, 1250);
@@ -869,206 +989,298 @@
         streak = 0;
         showBannerMessage(reasonText, "#ef4444");
         await saveProgressToFirebase();
-        setTimeout(() => resetBallPosition(false), 1100);
+        setTimeout(() => resetRound(), 1150);
       }
     }
 
     function updatePhysics() {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
-      // YAPAY ZEKA KALECİ HAREKETİ
-      let targetGkX = 380;
-      if (ball.moving) {
-        // Kaleci topun gidiş yönünü ve biraz da falsosunu tahmin etmeye çalışır
-        const predictedX = ball.x + ball.vx * 11 + ball.spin * 140;
-        targetGkX = Math.min(GOAL_RIGHT - 24, Math.max(GOAL_LEFT + 24, predictedX));
-      } else {
-        targetGkX = 380 + Math.sin(Date.now() / 650) * 48;
-      }
+      // Oyuncu koşup topa vurur
+      if (shooter.state === "running" && pendingShot) {
+        shooter.runProgress = Math.min(1, shooter.runProgress + 0.09);
+        const startX = m.ballWorldX - 24;
+        const startD = Math.min(0.96, m.ballDepth + 0.11);
 
-      const diffX = targetGkX - keeper.x;
-      keeper.x += Math.sign(diffX) * Math.min(Math.abs(diffX), m.gkSpeed);
-      keeper.diveOffset = ball.moving ? Math.max(-18, Math.min(18, diffX * 0.25)) : 0;
+        shooter.worldX = startX + (ball.worldX - startX) * shooter.runProgress;
+        shooter.depth = startD + (ball.depth - startD) * shooter.runProgress;
 
-      if (!ball.moving) return;
+        if (shooter.runProgress >= 1) {
+          shooter.state = "kicked";
+          shooter.kickSwing = 1;
+          ball.vx = pendingShot.vx;
+          ball.vDepth = pendingShot.vDepth;
+          ball.vz = pendingShot.vz;
+          ball.spin = pendingShot.spinAcc;
+          ball.moving = true;
+          ball.trail = [];
 
-      ball.trail.push({ x: ball.x, y: ball.y });
-      if (ball.trail.length > 18) ball.trail.shift();
-
-      ball.vx += ball.spin;
-      ball.x += ball.vx;
-      ball.y += ball.vy;
-
-      // BARAJ ÇARPIŞMASI
-      for (const w of m.wall) {
-        const wx = m.startX + w.offsetX;
-        const wy = m.ballY + w.offsetY;
-        const d = Math.hypot(ball.x - wx, ball.y - wy);
-        if (d <= ball.r + w.r) {
-          handleShotFinished(false, "🧱 Baraja Çarptı! Falsoyu artır.");
-          return;
+          // Kaleci şut anında sabit durduğu yerden atlar
+          keeper.diving = true;
+          keeper.diveProgress = 0;
+          keeper.startWorldX = 0;
+          keeper.targetWorldX = pendingShot.clampedKeeperTarget;
+          keeper.diveDir = keeper.targetWorldX >= 0 ? 1 : -1;
+          pendingShot = null;
         }
       }
 
-      // KALECİ KURTARIŞI
-      const gkHalfW = keeper.w / 2 + 4;
-      const gkHalfH = keeper.h / 2 + 4;
-      if (
-        Math.abs(ball.x - keeper.x) <= gkHalfW + ball.r &&
-        Math.abs(ball.y - keeper.y) <= gkHalfH + ball.r
-      ) {
-        handleShotFinished(false, "🧤 Yapay Zeka Kaleci Kurtardı!");
+      if (shooter.kickSwing > 0) {
+        shooter.kickSwing = Math.max(0, shooter.kickSwing - 0.08);
+      }
+
+      if (!ball.moving) {
+        keeper.worldX = 0;
         return;
       }
 
-      // DİREK KONTROLÜ
-      if (Math.abs(ball.y - GOAL_LINE_Y) <= 10) {
-        if (Math.abs(ball.x - GOAL_LEFT) <= 10 || Math.abs(ball.x - GOAL_RIGHT) <= 10) {
-          handleShotFinished(false, "💥 Direkten Döndü!");
+      if (keeper.diving) {
+        keeper.diveProgress = Math.min(1, keeper.diveProgress + m.keeperSpeed);
+        const ease = 1 - Math.pow(1 - keeper.diveProgress, 2);
+        keeper.worldX = keeper.startWorldX + (keeper.targetWorldX - keeper.startWorldX) * ease;
+      }
+
+      ball.trail.push({ worldX: ball.worldX, depth: ball.depth, z: ball.z });
+      if (ball.trail.length > 22) ball.trail.shift();
+
+      ball.vx += ball.spin;
+      ball.worldX += ball.vx;
+      ball.depth += ball.vDepth;
+      ball.vz -= 0.22;
+      ball.z = Math.max(0, ball.z + ball.vz);
+
+      // Baraj çarpma / üstten aşma kontrolü
+      for (const w of m.wall) {
+        if (Math.abs(ball.depth - w.depth) < 0.032 && Math.abs(ball.worldX - w.worldX) < 20) {
+          if (ball.z < WALL_HEIGHT_3D) {
+            handleShotFinished(false, "🧱 Baraja Çarptı! Yüksekliği artır.");
+            return;
+          }
+        }
+      }
+
+      // Kaleci kurtarış kontrolü
+      if (Math.abs(ball.depth - GOAL_DEPTH) < 0.028) {
+        if (Math.abs(ball.worldX - keeper.worldX) <= 22 && ball.z <= 25) {
+          handleShotFinished(false, "🧤 Kaleci Kurtardı!");
           return;
         }
       }
 
-      // KALE ÇİZGİSİ & GOL KONTROLÜ
-      if (ball.y <= GOAL_LINE_Y) {
-        if (ball.x > GOAL_LEFT + 6 && ball.x < GOAL_RIGHT - 6) {
+      // Kale çizgisi kontrolü
+      if (ball.depth <= GOAL_DEPTH) {
+        const insidePosts = Math.abs(ball.worldX) <= GOAL_HALF_WIDTH;
+        const underBar = ball.z <= GOAL_HEIGHT_3D;
+
+        if (insidePosts && underBar) {
           handleShotFinished(true, "GOOOOL!");
           return;
+        } else if (insidePosts && !underBar) {
+          handleShotFinished(false, "⬆️ Üst Direk Üstü Aut! Yüksekliği azalt.");
+          return;
         } else {
-          handleShotFinished(false, "❌ Aut! Top Kaleyi Bulmadı.");
+          handleShotFinished(false, "❌ Kale Dışı / Direk! Oku kale içine çek.");
           return;
         }
       }
 
-      if (ball.x < 15 || ball.x > canvas.width - 15 || ball.y > canvas.height - 10) {
+      if (Math.abs(ball.worldX) > 260 || ball.depth > 1.05) {
         handleShotFinished(false, "❌ Dışarı Gitti!");
       }
     }
 
-    function drawPitch() {
-      const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
-
-      // ÇİM ŞERİTLERİ
-      for (let i = 0; i < 10; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "#166534" : "#15803d";
-        ctx.fillRect(0, i * 50, canvas.width, 50);
-      }
-
-      // SAHA ÇİZGİLERİ
-      ctx.strokeStyle = "rgba(255,255,255,0.78)";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(36, GOAL_LINE_Y, canvas.width - 72, canvas.height - GOAL_LINE_Y - 18);
-
-      // CEZA SAHASI & ALTI PAS & PENALTI NOKTASI
-      ctx.strokeRect(160, GOAL_LINE_Y, 440, 175);
-      ctx.strokeRect(245, GOAL_LINE_Y, 270, 68);
+    function draw3DCharacter(worldX, depth, heightZ, jerseyColor, label, tilt = 0, jumping = false) {
+      const p = project3D(worldX, depth, heightZ + (jumping ? 9 : 0));
+      const g = project3D(worldX, depth, 0);
+      const s = p.scale;
 
       ctx.beginPath();
-      ctx.arc(380, 185, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#fff";
+      ctx.ellipse(g.x, g.y + 3 * s, 13 * s, 5.5 * s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,0.38)";
       ctx.fill();
 
-      // CEZA YAYI
-      ctx.beginPath();
-      ctx.arc(380, 185, 72, 0.22 * Math.PI, 0.78 * Math.PI);
-      ctx.stroke();
-
-      // KALE AĞI
-      ctx.fillStyle = "rgba(255,255,255,0.14)";
-      ctx.fillRect(GOAL_LEFT, GOAL_NET_TOP, GOAL_RIGHT - GOAL_LEFT, GOAL_LINE_Y - GOAL_NET_TOP);
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(GOAL_LEFT, GOAL_NET_TOP, GOAL_RIGHT - GOAL_LEFT, GOAL_LINE_Y - GOAL_NET_TOP);
-
-      // HAREKET ALANI ÇİZGİSİ
-      if (!ball.moving) {
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(m.minX, m.ballY);
-        ctx.lineTo(m.maxX, m.ballY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      // BARAJ OYUNCULARI
-      for (const w of m.wall) {
-        const wx = m.startX + w.offsetX;
-        const wy = m.ballY + w.offsetY;
-        ctx.beginPath();
-        ctx.arc(wx, wy, w.r, 0, Math.PI * 2);
-        ctx.fillStyle = "#ef4444";
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#fff";
-        ctx.stroke();
-
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 10px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("DEF", wx, wy + 3);
-      }
-
-      // YAPAY ZEKA KALECİ
       ctx.save();
-      ctx.translate(keeper.x, keeper.y);
-      ctx.rotate(keeper.diveOffset * 0.025);
-      ctx.fillStyle = "#fbbf24";
-      ctx.strokeStyle = "#09111e";
-      ctx.lineWidth = 2.5;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(tilt);
+
+      ctx.fillStyle = jerseyColor;
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = Math.max(1.2, 2.2 * s);
       ctx.beginPath();
-      ctx.roundRect(-keeper.w / 2, -keeper.h / 2, keeper.w, keeper.h, 8);
+      ctx.roundRect(-11 * s, -22 * s, 22 * s, 20 * s, 6 * s);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "#09111e";
-      ctx.font = "bold 10px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("GK", 0, 3.5);
+
+      ctx.beginPath();
+      ctx.arc(0, -29 * s, 7.5 * s, 0, Math.PI * 2);
+      ctx.fillStyle = "#fcd34d";
+      ctx.fill();
+      ctx.stroke();
+
       ctx.restore();
 
-      // NİŞAN VE FALSO ÖNİZLEME EĞRİSİ
-      if (isAiming && !ball.moving) {
-        const curveVal = Number(curveSlider.value);
-        const ctrlX = (ball.x + aimCurrent.x) / 2 - curveVal * 0.9;
-        const ctrlY = (ball.y + aimCurrent.y) / 2;
+      ctx.fillStyle = "#fff";
+      ctx.font = `bold ${Math.max(9, Math.round(10 * s))}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(label, p.x, p.y + 13 * s);
+    }
 
-        ctx.strokeStyle = "#fbbf24";
-        ctx.lineWidth = 3;
-        ctx.setLineDash([7, 6]);
-        ctx.beginPath();
-        ctx.moveTo(ball.x, ball.y);
-        ctx.quadraticCurveTo(ctrlX, ctrlY, aimCurrent.x, aimCurrent.y);
-        ctx.stroke();
-        ctx.setLineDash([]);
+    function draw3DPitch() {
+      const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
-        ctx.beginPath();
-        ctx.arc(aimCurrent.x, aimCurrent.y, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#fbbf24";
-        ctx.fill();
+      // Temiz arka plan & çim şeritleri
+      ctx.fillStyle = "#081c34";
+      ctx.fillRect(0, 0, canvas.width, 92);
+
+      const stripes = 8;
+      for (let i = 0; i < stripes; i++) {
+        const d1 = GOAL_DEPTH + (i / stripes) * (1 - GOAL_DEPTH);
+        const d2 = GOAL_DEPTH + ((i + 1) / stripes) * (1 - GOAL_DEPTH);
+        const p1 = project3D(0, d1, 0);
+        const p2 = project3D(0, d2, 0);
+        ctx.fillStyle = i % 2 === 0 ? "#166534" : "#15803d";
+        ctx.fillRect(0, p1.y, canvas.width, Math.max(2, p2.y - p1.y + 2));
       }
 
-      // TOP İZİ (FALSO EFEKTİ)
-      ball.trail.forEach((pt, idx) => {
-        const alpha = (idx + 1) / ball.trail.length * 0.45;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, ball.r * 0.65, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
-        ctx.fill();
+      // Simetrik saha kenarları ve düzgün ceza sahası
+      const goalLineL = project3D(-220, GOAL_DEPTH, 0);
+      const goalLineR = project3D(220, GOAL_DEPTH, 0);
+      const touchNearL = project3D(-340, 0.98, 0);
+      const touchNearR = project3D(340, 0.98, 0);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.78)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(goalLineL.x, goalLineL.y);
+      ctx.lineTo(goalLineR.x, goalLineR.y);
+      ctx.moveTo(goalLineL.x, goalLineL.y);
+      ctx.lineTo(touchNearL.x, touchNearL.y);
+      ctx.moveTo(goalLineR.x, goalLineR.y);
+      ctx.lineTo(touchNearR.x, touchNearR.y);
+      ctx.stroke();
+
+      // Düzgün 3D Ceza Sahası
+      const penFarL = project3D(-145, GOAL_DEPTH, 0);
+      const penFarR = project3D(145, GOAL_DEPTH, 0);
+      const penNearL = project3D(-190, 0.54, 0);
+      const penNearR = project3D(190, 0.54, 0);
+
+      ctx.beginPath();
+      ctx.moveTo(penFarL.x, penFarL.y);
+      ctx.lineTo(penNearL.x, penNearL.y);
+      ctx.lineTo(penNearR.x, penNearR.y);
+      ctx.lineTo(penFarR.x, penFarR.y);
+      ctx.stroke();
+
+      // 3D Kale
+      const postLB = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
+      const postRB = project3D(GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
+      const postLT = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, GOAL_HEIGHT_3D);
+      const postRT = project3D(GOAL_HALF_WIDTH, GOAL_DEPTH, GOAL_HEIGHT_3D);
+
+      ctx.fillStyle = "rgba(255,255,255,0.15)";
+      ctx.beginPath();
+      ctx.moveTo(postLB.x, postLB.y);
+      ctx.lineTo(postLT.x, postLT.y);
+      ctx.lineTo(postRT.x, postRT.y);
+      ctx.lineTo(postRB.x, postRB.y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(postLB.x, postLB.y);
+      ctx.lineTo(postLT.x, postLT.y);
+      ctx.lineTo(postRT.x, postRT.y);
+      ctx.lineTo(postRB.x, postRB.y);
+      ctx.stroke();
+
+      // Derinlik sıralı çizim
+      const entities = [];
+      const keeperJump = keeper.diving ? Math.sin(keeper.diveProgress * Math.PI) * 10 : 0;
+      const keeperTilt = keeper.diving ? keeper.diveDir * Math.sin(keeper.diveProgress * Math.PI) * 0.85 : 0;
+
+      entities.push({
+        depth: GOAL_DEPTH + 0.01,
+        draw: () => draw3DCharacter(keeper.worldX, GOAL_DEPTH + 0.01, keeperJump, "#f59e0b", "GK", keeperTilt, keeper.diving)
       });
 
-      // FUTBOL TOPU
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#0f172a";
-      ctx.stroke();
+      for (const w of m.wall) {
+        const jumpOver = ball.moving && Math.abs(ball.depth - w.depth) < 0.05 && ball.z >= WALL_HEIGHT_3D;
+        entities.push({
+          depth: w.depth,
+          draw: () => draw3DCharacter(w.worldX, w.depth, 0, "#ef4444", "NPC", 0, jumpOver)
+        });
+      }
+
+      entities.push({
+        depth: shooter.depth,
+        draw: () => draw3DCharacter(shooter.worldX, shooter.depth, 0, "#2563eb", "SEN", shooter.kickSwing * 0.5, false)
+      });
+
+      entities.push({
+        depth: ball.depth,
+        draw: () => {
+          ball.trail.forEach((tr, idx) => {
+            const tp = project3D(tr.worldX, tr.depth, tr.z);
+            const alpha = ((idx + 1) / ball.trail.length) * 0.42;
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, Math.max(2, 6.5 * tp.scale), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+            ctx.fill();
+          });
+
+          const gP = project3D(ball.worldX, ball.depth, 0);
+          const aP = project3D(ball.worldX, ball.depth, ball.z);
+
+          ctx.beginPath();
+          ctx.ellipse(gP.x, gP.y + 2, 10 * gP.scale, 5 * gP.scale, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(0,0,0,0.42)";
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(aP.x, aP.y, Math.max(4.5, (10 + ball.z * 0.04) * aP.scale), 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = Math.max(1.2, 2.2 * aP.scale);
+          ctx.strokeStyle = "#0f172a";
+          ctx.stroke();
+        }
+      });
+
+      entities.sort((a, b) => a.depth - b.depth);
+      entities.forEach((ent) => ent.draw());
+
+      // OK GÖSTERGESİ: Doğrudan çektiğin hedef noktaya uzanır
+      if (isAiming && shooter.state === "idle") {
+        const bProj = project3D(ball.worldX, ball.depth, 0);
+        const curveVal = Number(curveSlider.value);
+        const ctrlX = (bProj.x + aimTarget.x) / 2 + curveVal * 0.65;
+        const ctrlY = (bProj.y + aimTarget.y) / 2;
+
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(bProj.x, bProj.y);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, aimTarget.x, aimTarget.y);
+        ctx.stroke();
+
+        // Ok ucu
+        const angle = Math.atan2(aimTarget.y - ctrlY, aimTarget.x - ctrlX);
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.moveTo(aimTarget.x, aimTarget.y);
+        ctx.lineTo(aimTarget.x - 13 * Math.cos(angle - 0.45), aimTarget.y - 13 * Math.sin(angle - 0.45));
+        ctx.lineTo(aimTarget.x - 13 * Math.cos(angle + 0.45), aimTarget.y - 13 * Math.sin(angle + 0.45));
+        ctx.closePath();
+        ctx.fill();
+      }
     }
 
     function gameLoop() {
       updatePhysics();
-      drawPitch();
+      draw3DPitch();
       requestAnimationFrame(gameLoop);
     }
 
