@@ -70,8 +70,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      background:
-        radial-gradient(circle at center, rgba(56, 189, 248, 0.24), rgba(3, 8, 18, 0.97) 68%);
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.24), rgba(3, 8, 18, 0.97) 68%);
       backdrop-filter: blur(12px);
       opacity: 0;
       pointer-events: none;
@@ -200,7 +199,6 @@
       box-shadow: 0 0 24px rgba(56, 189, 248, 0.32);
       margin-bottom: 8px;
       display: inline-block;
-      transition: transform 0.3s ease;
     }
 
     .logo-fallback {
@@ -473,14 +471,12 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.12));
       border: 1px solid #f59e0b;
       color: #fcd34d;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
     }
 
     .rank-badge-yetkili {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(56, 189, 248, 0.14));
       border: 1px solid #c084fc;
       color: #e9d5ff;
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.28);
     }
 
     .rank-badge-personel {
@@ -513,7 +509,7 @@
       color: #cbd5e1;
     }
 
-    /* RÜTBE ÖZEL PROFİL FOTO / AVATAR KUTUSU */
+    /* RÜTBE ÖZEL PROFİL AVATAR */
     .rank-avatar {
       width: 34px;
       height: 34px;
@@ -521,57 +517,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 900;
       flex-shrink: 0;
       border: 2px solid var(--border);
       background: rgba(15, 29, 53, 0.95);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .rank-avatar.kidemli {
-      border-color: #fbbf24;
-      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.38), rgba(15, 23, 42, 0.95));
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
-    }
-
-    .rank-avatar.yetkili {
-      border-color: #c084fc;
-      background: radial-gradient(circle at top, rgba(168, 85, 247, 0.4), rgba(15, 23, 42, 0.95));
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.38);
-    }
-
-    .rank-avatar.personel {
-      border-color: #2dd4bf;
-      background: radial-gradient(circle at top, rgba(20, 184, 166, 0.36), rgba(15, 23, 42, 0.95));
-    }
-
-    .rank-avatar.futbolcu {
-      border-color: #4ade80;
-      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.36), rgba(15, 23, 42, 0.95));
-    }
-
-    .rank-avatar.yonetici {
-      border-color: #f87171;
-      background: radial-gradient(circle at top, rgba(239, 68, 68, 0.38), rgba(15, 23, 42, 0.95));
-    }
-
-    .rank-avatar.oyuncu {
-      border-color: #38bdf8;
-      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.34), rgba(15, 23, 42, 0.95));
-    }
-
-    .rank-avatar.misafir {
-      border-color: #94a3b8;
-      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.28), rgba(15, 23, 42, 0.95));
-    }
+    .rank-avatar.kidemli { border-color: #fbbf24; background: radial-gradient(circle at top, rgba(251, 191, 36, 0.38), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.yetkili { border-color: #c084fc; background: radial-gradient(circle at top, rgba(168, 85, 247, 0.4), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.personel { border-color: #2dd4bf; background: radial-gradient(circle at top, rgba(20, 184, 166, 0.36), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.futbolcu { border-color: #4ade80; background: radial-gradient(circle at top, rgba(34, 197, 94, 0.36), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.yonetici { border-color: #f87171; background: radial-gradient(circle at top, rgba(239, 68, 68, 0.38), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.oyuncu { border-color: #38bdf8; background: radial-gradient(circle at top, rgba(56, 189, 248, 0.34), rgba(15, 23, 42, 0.95)); }
+    .rank-avatar.misafir { border-color: #94a3b8; background: radial-gradient(circle at top, rgba(148, 163, 184, 0.28), rgba(15, 23, 42, 0.95)); }
 
     .main-stage {
       flex: 1;
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 12px 16px;
+      padding: 10px 12px 18px;
     }
 
     .panel {
@@ -657,40 +623,14 @@
     }
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-full { width: 100%; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: #fff;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
     .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #d97706, var(--gold));
-      color: #09111e;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
-    }
-
-    .btn-success {
-      background: rgba(34, 197, 94, 0.22);
-      border: 1px solid var(--success);
-      color: #bbf7d0;
-    }
-
-    .btn-ghost {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--silver);
-    }
+    .btn-gold { background: linear-gradient(135deg, #d97706, var(--gold)); color: #09111e; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fca5a5; }
+    .btn-success { background: rgba(34, 197, 94, 0.22); border: 1px solid var(--success); color: #bbf7d0; }
+    .btn-ghost { background: var(--bg-input); border: 1px solid var(--border); color: var(--silver); }
 
     .status-msg {
       margin-top: 8px;
@@ -754,21 +694,104 @@
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.38), rgba(56, 189, 248, 0.25));
       border-color: rgba(56, 189, 248, 0.6);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
-    .dm-picker {
+    /* WHATSAPP TARZI ÖZEL SOHBET YERLEŞİMİ (SOLDA İSİMLER, SAĞDA SOHBET) */
+    .wa-dm-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .wa-dm-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wa-contacts-sidebar {
+      background: rgba(8, 19, 36, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 14px;
+      padding: 8px;
+      max-height: clamp(190px, 47dvh, 420px);
+      overflow-y: auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .wa-contacts-header {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      padding: 4px 6px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 2px;
+    }
+
+    .wa-contact-item {
+      width: 100%;
+      display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(16, 32, 58, 0.85));
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(15, 31, 56, 0.65);
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .wa-contact-item:hover {
+      background: rgba(24, 48, 86, 0.85);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .wa-contact-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(37, 99, 235, 0.22));
+      border-color: #34d399;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16);
+    }
+
+    .wa-contact-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-contact-sub {
+      font-size: 0.67rem;
+      color: var(--silver-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-thread-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .wa-chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(15, 33, 60, 0.95));
       border: 1px solid rgba(52, 211, 153, 0.35);
+      border-bottom: none;
       font-size: 0.78rem;
-      animation: panelReveal 0.22s ease;
     }
 
     .chat-box {
@@ -785,16 +808,16 @@
       flex-direction: column;
       gap: 10px;
       margin-bottom: 8px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .chat-box.wa-mode {
+      border-radius: 0 0 14px 14px;
+      margin-bottom: 0;
       background:
         radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.12), transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.09), transparent 50%),
         #071422;
       border-color: rgba(52, 211, 153, 0.35);
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
     }
 
     .msg {
@@ -818,8 +841,8 @@
     .msg.own-msg {
       align-self: flex-end;
       flex-direction: row-reverse;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(37, 99, 235, 0.22));
-      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(37, 99, 235, 0.22));
+      border-color: rgba(52, 211, 153, 0.48);
     }
 
     .msg.admin-msg {
@@ -827,11 +850,7 @@
       background: rgba(251, 191, 36, 0.11);
     }
 
-    .msg-content {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .msg-content { flex: 1; min-width: 0; }
     .msg-head {
       display: flex;
       flex-wrap: wrap;
@@ -844,13 +863,7 @@
       font-weight: 700;
     }
 
-    .msg-sender-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
+    .msg-sender-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .msg.admin-msg .msg-head { color: var(--gold); }
     .msg-quote {
       background: rgba(56, 189, 248, 0.12);
@@ -874,12 +887,13 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 8px;
       padding: 6px 10px;
+      margin-top: 7px;
       margin-bottom: 7px;
       font-size: 0.75rem;
       color: #bae6fd;
     }
 
-    .chat-form { display: flex; gap: 7px; }
+    .chat-form { display: flex; gap: 7px; margin-top: 6px; }
     .chat-form input { flex: 1; }
 
     /* GERÇEK ÇİMEN SAHA (9 KİŞİLİK) + YEDEKLER */
@@ -911,58 +925,11 @@
       box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
     }
 
-    .pitch-halfway {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .pitch-circle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 88px;
-      height: 88px;
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .pitch-spot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .pitch-box-top {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 50%;
-      height: 66px;
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      border-top: none;
-      transform: translateX(-50%);
-    }
-
-    .pitch-box-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 50%;
-      height: 66px;
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      border-bottom: none;
-      transform: translateX(-50%);
-    }
+    .pitch-halfway { position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, 0.65); }
+    .pitch-circle { position: absolute; top: 50%; left: 50%; width: 88px; height: 88px; border: 2px solid rgba(255, 255, 255, 0.65); border-radius: 50%; transform: translate(-50%, -50%); }
+    .pitch-spot { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: rgba(255, 255, 255, 0.85); border-radius: 50%; transform: translate(-50%, -50%); }
+    .pitch-box-top { position: absolute; top: 0; left: 50%; width: 50%; height: 66px; border: 2px solid rgba(255, 255, 255, 0.65); border-top: none; transform: translateX(-50%); }
+    .pitch-box-bottom { position: absolute; bottom: 0; left: 50%; width: 50%; height: 66px; border: 2px solid rgba(255, 255, 255, 0.65); border-bottom: none; transform: translateX(-50%); }
 
     .player-node {
       position: absolute;
@@ -975,13 +942,8 @@
       transition: transform 0.15s;
     }
 
-    .player-node.editable {
-      cursor: pointer;
-    }
-
-    .player-node.editable:hover {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
+    .player-node.editable { cursor: pointer; }
+    .player-node.editable:hover { transform: translate(-50%, -50%) scale(1.08); }
 
     .jersey {
       width: 34px;
@@ -1012,21 +974,8 @@
       max-width: 106px;
     }
 
-    .player-tag strong {
-      display: block;
-      font-size: 0.68rem;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-tag span {
-      display: block;
-      font-size: 0.6rem;
-      color: #7dd3fc;
-      font-weight: 700;
-    }
+    .player-tag strong { display: block; font-size: 0.68rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-tag span { display: block; font-size: 0.6rem; color: #7dd3fc; font-weight: 700; }
 
     .bench-box {
       margin-top: 10px;
@@ -1072,31 +1021,47 @@
       font-size: 0.76rem;
     }
 
-    .status-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
-    }
+    .status-line { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .mini-btn { padding: 4px 8px; font-size: 0.68rem; border-radius: 6px; }
 
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .mini-btn {
-      padding: 4px 8px;
-      font-size: 0.68rem;
-      border-radius: 6px;
-    }
-
-    /* MAÇLAR KARTLARI */
+    /* MAÇLAR KARTLARI + 3 TİP RENK */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .info-card:hover { transform: translateY(-2px); }
+
+    .info-card.kind-match {
+      background: linear-gradient(160deg, rgba(37, 99, 235, 0.22), rgba(13, 27, 52, 0.92));
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.16);
+    }
+
+    .info-card.kind-training {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.2), rgba(12, 34, 42, 0.92));
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.15);
+    }
+
+    .info-card.kind-result {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.22), rgba(36, 24, 10, 0.92));
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.16);
     }
 
     .score-box {
@@ -1147,12 +1112,9 @@
       color: var(--accent);
       font-weight: 800;
       font-size: 0.75rem;
-      letter-spacing: 0.4px;
     }
 
-    table.stats-table tr:hover td {
-      background: rgba(56, 189, 248, 0.05);
-    }
+    table.stats-table tr:hover td { background: rgba(56, 189, 248, 0.05); }
 
     .rating-pill {
       display: inline-block;
@@ -1188,32 +1150,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .newspaper-title {
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
+    .newspaper-title { color: #fff; font-size: 1rem; font-weight: 800; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+    .newspaper-body { color: var(--silver); font-size: 0.86rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
 
-    .newspaper-body {
-      color: var(--silver);
-      font-size: 0.86rem;
-      line-height: 1.55;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      max-width: 100%;
-    }
-
-    .reaction-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding-top: 4px;
-    }
+    .reaction-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 4px; }
 
     .emoji-btn {
       display: inline-flex;
@@ -1234,17 +1174,6 @@
       background: rgba(56, 189, 248, 0.24);
       border-color: var(--accent);
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
-    }
-
-    .info-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
     }
 
     .news-img {
@@ -1271,19 +1200,7 @@
       padding-top: 8px;
     }
 
-    .rsvp-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .template-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .rsvp-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
 
     .about-grid {
       display: grid;
@@ -1302,15 +1219,54 @@
       gap: 6px;
     }
 
-    .about-card h3 {
-      color: #fff;
-      font-size: 0.9rem;
+    .about-card h3 { color: #fff; font-size: 0.9rem; }
+    .about-card p { color: var(--silver); font-size: 0.8rem; line-height: 1.48; }
+
+    .section-divider {
+      border: none;
+      height: 1px;
+      margin: 18px 0;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(251, 191, 36, 0.55), transparent);
     }
 
-    .about-card p {
+    .guide-banner {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(15, 29, 53, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .guide-banner h3 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .guide-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .guide-item {
+      background: rgba(8, 17, 33, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .guide-item strong {
+      display: block;
+      color: #7dd3fc;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .guide-item span {
+      display: block;
       color: var(--silver);
-      font-size: 0.8rem;
-      line-height: 1.48;
+      font-size: 0.78rem;
+      line-height: 1.45;
     }
 
     .admin-grid {
@@ -1323,7 +1279,7 @@
   </style>
 </head>
 <body>
-  <div class="version-badge">v12</div>
+  <div class="version-badge">v13</div>
 
   <!-- GİRİŞ LOGO GEÇİŞ EKRANI -->
   <div id="entrySplash" class="entry-splash" aria-hidden="true">
@@ -1351,7 +1307,6 @@
           src="logo.jpeg"
           alt="İman Power FC Logo"
           class="logo-img"
-          id="authLogoImg"
           onerror="this.style.display='none'; document.getElementById('authLogoFallback').style.display='flex';"
         />
         <div id="authLogoFallback" class="logo-fallback">IPFC</div>
@@ -1465,9 +1420,6 @@
         <button type="button" class="nav-btn" id="navMatches" onclick="switchAppTab('matches')">
           📅 Maçlar
         </button>
-        <button type="button" class="nav-btn" id="navFixture" onclick="switchAppTab('fixture')">
-          🏟️ Fikstür
-        </button>
         <button type="button" class="nav-btn" id="navStats" onclick="switchAppTab('stats')">
           📊 İstatistik
         </button>
@@ -1491,7 +1443,7 @@
     <main class="main-stage">
       <div id="globalNotice" class="status-msg" style="margin-bottom:10px;"></div>
 
-      <!-- SOHBET SEKMESİ (GLOBAL / ÖZEL / OYUNCU) -->
+      <!-- SOHBET SEKMESİ (GLOBAL / WHATSAPP ÖZEL SOHBET / OYUNCU) -->
       <section id="viewChat" class="panel">
         <div class="panel-top">
           <h2>💬 Takım Karargah Sohbeti</h2>
@@ -1510,20 +1462,37 @@
           </button>
         </div>
 
-        <div id="privatePeerBar" class="dm-picker hidden">
-          <strong style="color:#6ee7b7;">💬 Özel Sohbet Kişisi:</strong>
-          <select id="privatePeerSelect" style="width:auto; min-width:200px; padding:5px 9px; font-size:0.78rem;" onchange="onPrivatePeerChange(this.value)">
-            <option value="">Kişi seç...</option>
-          </select>
-          <span id="privatePeerInfo" style="font-size:0.72rem; color:#a7f3d0;">Sadece aranızda görünür • Anlık sohbet</span>
-        </div>
-
         <div class="pinned-banner" id="pinnedBanner">
           <span id="pinnedText">📌 Kulüp Duyurusu: Disiplin, inanç ve kardeşlikle sahadayız.</span>
           <button type="button" class="btn btn-gold hidden" id="editPinBtn" style="padding:3px 8px; font-size:0.7rem;" onclick="editPinnedNotice()">Duyuruyu Değiştir</button>
         </div>
 
-        <div class="chat-box" id="chatBox"></div>
+        <!-- GLOBAL & OYUNCU SOHBET GÖRÜNÜMÜ -->
+        <div id="standardChatWrap">
+          <div class="chat-box" id="standardChatBox"></div>
+        </div>
+
+        <!-- WHATSAPP TARZI ÖZEL SOHBET (SOLDA İSİMLER, SAĞDA SOHBET) -->
+        <div id="privateChatWrap" class="wa-dm-layout hidden">
+          <aside class="wa-contacts-sidebar">
+            <div class="wa-contacts-header">👥 Kişiler (Tıkla ve Sohbete Gir)</div>
+            <div id="waContactsList" style="display:flex; flex-direction:column; gap:5px;"></div>
+          </aside>
+
+          <div class="wa-thread-col">
+            <div class="wa-chat-top">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span id="waActivePeerAvatar">💬</span>
+                <div style="min-width:0;">
+                  <strong id="waActivePeerName" style="color:#fff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bir kişi seç</strong>
+                  <span id="waActivePeerSub" style="font-size:0.68rem; color:#6ee7b7;">Sadece aranızda görünür</span>
+                </div>
+              </div>
+              <span class="pill pill-green">Özel</span>
+            </div>
+            <div class="chat-box wa-mode" id="privateChatBox"></div>
+          </div>
+        </div>
 
         <div id="replyBar" class="reply-bar hidden">
           <span id="replyBarText">Yanıtlanıyor: -</span>
@@ -1567,7 +1536,6 @@
               <div id="pitchPlayersContainer"></div>
             </div>
 
-            <!-- YEDEK KULÜBESİ -->
             <div class="bench-box">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="font-size:0.88rem; color:#fff;">🪑 Yedek Kulübesi</h3>
@@ -1597,7 +1565,6 @@
               </div>
             </div>
 
-            <!-- KENDİ OYUNCU PROFİLİM (FORMA & MEVKİ) -->
             <form id="myProfileForm" class="profile-box">
               <h4 style="font-size:0.84rem; color:#7dd3fc; margin-bottom:6px;">🪪 Benim Oyuncu Kartım</h4>
               <div class="form-group">
@@ -1619,61 +1586,40 @@
         </div>
       </section>
 
-      <!-- MAÇLAR & ANTRENMAN + SKOR + MAÇIN ADAMI -->
+      <!-- MAÇLAR: 3 SEÇENEK (MAÇ TARİHİ / ANTRENMAN TARİHİ / MAÇ SONUCU) + RENKLİ Ayrı KARTLAR -->
       <section id="viewMatches" class="panel hidden">
         <div class="panel-top">
-          <h2>📅 Maç & Antrenman Programı</h2>
-          <span style="font-size:0.75rem; color:var(--silver-muted);">Katılım • Skor • Maçın Adamı</span>
+          <h2>📅 Maç, Antrenman & Sonuç Merkezi</h2>
+          <span style="font-size:0.75rem; color:var(--silver-muted);">Maç Tarihi • Antrenman Tarihi • Maç Sonucu</span>
         </div>
 
         <form id="matchForm" class="hidden" style="margin-bottom:12px; background:var(--bg-input); padding:11px; border-radius:10px; border:1px solid var(--border);">
-          <h3 style="font-size:0.84rem; color:var(--gold); margin-bottom:7px;">➕ Yeni Maç / Antrenman Ekle (Admin)</h3>
-          <div class="template-bar">
-            <button type="button" class="btn btn-ghost mini-btn" onclick="fillMatchTemplate('match')">⚡ Hazır Maç Şablonu</button>
-            <button type="button" class="btn btn-ghost mini-btn" onclick="fillMatchTemplate('training')">🏃 Hazır Antrenman Şablonu</button>
-          </div>
+          <h3 style="font-size:0.84rem; color:var(--gold); margin-bottom:7px;">➕ Yeni Paylaşım Ekle (Admin)</h3>
           <div class="admin-grid">
             <div class="form-group">
-              <label>Başlık / Rakip</label>
-              <input type="text" id="matchTitle" required placeholder="Örn: Halı Saha Maçı vs ..." />
+              <label>Paylaşım Türü</label>
+              <select id="matchCategory" onchange="onMatchCategoryChange(this.value)">
+                <option value="match">⚽ Maç Tarihi (Mavi Kart)</option>
+                <option value="training">🏃 Antrenman Tarihi (Yeşil Kart)</option>
+                <option value="result">🏆 Maç Sonucu (Altın Kart)</option>
+              </select>
             </div>
             <div class="form-group">
-              <label>Tarih & Saat / Saha</label>
-              <input type="text" id="matchInfo" required placeholder="Örn: Cumartesi 20:00 • Merkez Saha" />
+              <label>Başlık / Karşılaşma</label>
+              <input type="text" id="matchTitle" required placeholder="Örn: İman Power FC vs ..." />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Tarih, Saat, Saha veya Maç Sonucu Detayı</label>
+              <input type="text" id="matchInfo" required placeholder="Örn: Cumartesi 20:00 • Merkez Saha veya İman Power FC 5 - 3 Rakip" />
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">Programı Yayınla</button>
+          <button type="submit" class="btn btn-primary">Kartı Yayınla</button>
         </form>
 
         <div class="cards-grid" id="matchesGrid"></div>
       </section>
 
-      <!-- FİKSTÜR BÖLÜMÜ (MİSAFİR HARİÇ HERKES GÖRÜR) -->
-      <section id="viewFixture" class="panel hidden">
-        <div class="panel-top">
-          <h2>🏟️ İman Power FC Fikstür</h2>
-          <span style="font-size:0.75rem; color:var(--silver-muted);">Misafir Rütbesi Hariç Kadro Görünümü</span>
-        </div>
-
-        <form id="fixtureForm" class="hidden" style="margin-bottom:12px; background:var(--bg-input); padding:11px; border-radius:10px; border:1px solid var(--border);">
-          <h3 style="font-size:0.84rem; color:var(--gold); margin-bottom:7px;">➕ Fikstüre Maç Ekle (Admin)</h3>
-          <div class="admin-grid">
-            <div class="form-group">
-              <label>Hafta / Karşılaşma</label>
-              <input type="text" id="fixtureMatchTitle" required placeholder="Örn: 1. Hafta • İman Power FC vs ..." />
-            </div>
-            <div class="form-group">
-              <label>Tarih, Saat & Saha</label>
-              <input type="text" id="fixtureMatchDate" required placeholder="Örn: Pazar 19:00 • Sümerler Saha" />
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary">Fikstüre Ekle</button>
-        </form>
-
-        <div id="fixtureContent" class="cards-grid"></div>
-      </section>
-
-      <!-- OYUNCU İSTATİSTİK BÖLÜMÜ -->
+      <!-- OYUNCU İSTATİSTİK BÖLÜMÜ (MİSAFİR GÖZÜKMEZ) -->
       <section id="viewStats" class="panel hidden">
         <div class="panel-top">
           <h2>📊 Oyuncu İstatistikleri</h2>
@@ -1730,7 +1676,7 @@
         </div>
       </section>
 
-      <!-- GAZETE / HABERLER (JPG GÖRSEL + TEK EMOJİ TEPKİ) -->
+      <!-- GAZETE / HABERLER -->
       <section id="viewNews" class="panel hidden">
         <div class="panel-top">
           <h2>📰 İman Power FC Gazetesi — Haberler & Duyurular</h2>
@@ -1744,7 +1690,7 @@
             <input type="text" id="newsTitle" required placeholder="Haber başlığı..." />
           </div>
           <div class="form-group">
-            <label>Haber Detayı (Nasıl yazarsan satır ve paragraflarıyla öyle görünür) *</label>
+            <label>Haber Detayı *</label>
             <textarea id="newsBody" required placeholder="Duyuru veya haber içeriği..."></textarea>
           </div>
           <div class="admin-grid">
@@ -1766,28 +1712,37 @@
         <div class="newspaper-stack" id="newsGrid"></div>
       </section>
 
-      <!-- UYGULAMA HAKKINDA BÖLÜMÜ -->
+      <!-- UYGULAMA HAKKINDA BÖLÜMÜ (ESKİ SÜRÜMLER KALIR + ÇİZGİ + KULLANIM REHBERİ) -->
       <section id="viewAbout" class="panel hidden">
         <div class="panel-top">
           <h2>ℹ️ İman Power FC Uygulama Hakkında</h2>
-          <span class="pill pill-gold">Sürüm v12 • Kuruluş 2024</span>
+          <span class="pill pill-gold">Sürüm v13 • Kuruluş 2024</span>
         </div>
 
         <div class="about-card" style="margin-bottom:10px;">
           <h3>🦅 Kulübümüz ve Dijital Karargahımız</h3>
           <p>
-            İman Power FC Dijital Karargahı; takım içi iletişimi tek yerde toplamak, maç ve antrenman takibini kolaylaştırmak, kadro düzenini netleştirmek ve kulüp haberlerini herkesin aynı düzende görebilmesi için hazırlanmıştır.
+            İman Power FC Dijital Karargahı; takım içi iletişimi tek yerde toplamak, maç, antrenman ve sonuç akışını düzenlemek, kadro dizilişini netleştirmek ve kulüp haberlerini herkesin aynı düzende görebilmesi için hazırlanmıştır.
           </p>
         </div>
 
         <div class="about-grid">
           <div class="about-card">
+            <h3>⚡ Sürüm v13 Yenilikleri</h3>
+            <p>
+              • Özel Sohbette sol tarafta kişi listesi ve tıklandığında açılan WhatsApp tarzı özel konuşma ekranı eklendi.<br/>
+              • İstatistik tablosunda <strong>Misafir</strong> rütbesindekiler gizlendi.<br/>
+              • Fikstür bölümü kaldırıldı; Maçlar ekranına <strong>Maç Tarihi</strong>, <strong>Antrenman Tarihi</strong> ve <strong>Maç Sonucu</strong> seçenekleri ve her birine ayrı renkli kartlar eklendi.<br/>
+              • Kullanıcı silindiğinde aynı e-posta ile tekrar kayıt açılabilmesi için silme akışı güçlendirildi.
+            </p>
+          </div>
+
+          <div class="about-card">
             <h3>🚀 Sürüm v12 Yenilikleri</h3>
             <p>
               • Giriş yapıldığında İman Power FC logosu merkezde belirip küçülerek ana karargaha animasyonlu geçiş yapar.<br/>
-              • <strong>Kıdemli</strong>, <strong>Yetkili</strong>, <strong>Personel</strong>, <strong>Oyuncu</strong>, <strong>Futbolcu</strong>, <strong>Yönetici</strong> ve <strong>Misafir</strong> rütbelerine özel rozetler ve mesaj/profil avatarları eklendi.<br/>
-              • Sohbet balonları animasyonlu hale getirildi; <strong>Özel Sohbet</strong> akıcı ve WhatsApp tarzı görünüme kavuştu.<br/>
-              • <strong>Oyuncu İstatistikleri</strong> bölümü eklendi: her oyuncunun toplam golü, asisti, oynadığı maçı ve 10 üzerinden durumu listelenir.
+              • Rütbelere özel rozetler ve mesaj/profil avatarları eklendi.<br/>
+              • Sohbet balonları animasyonlu hale getirildi ve Oyuncu İstatistikleri bölümü eklendi.
             </p>
           </div>
 
@@ -1795,9 +1750,8 @@
             <h3>🆕 Sürüm v11 Yenilikleri</h3>
             <p>
               • Maç programının süresi dolduğunda yöneticiler kartta <strong>Bitti</strong> durumunu açabilir; Maçın Adamı oylaması devam eder.<br/>
-              • Sohbet bölümü <strong>Global Sohbet</strong>, <strong>Özel Sohbet</strong> (sadece iki kişi arasında) ve <strong>Oyuncu Sohbeti</strong> (Misafirler göremez) odalarına ayrıldı.<br/>
-              • Gazete haberlerine herkesin <strong>yalnızca tek bir emoji</strong> ile tepki verebileceği emoji alanı eklendi.<br/>
-              • Yönetici panelindeki ek Rütbe Paneli ile rütbeler atanabilir; <strong>Fikstür</strong> bölümü Misafir hariç herkeste görünür.
+              • Sohbet bölümü <strong>Global Sohbet</strong>, <strong>Özel Sohbet</strong> ve <strong>Oyuncu Sohbeti</strong> odalarına ayrıldı.<br/>
+              • Gazete haberlerine herkesin <strong>yalnızca tek bir emoji</strong> ile tepki verebileceği emoji alanı eklendi.
             </p>
           </div>
 
@@ -1806,16 +1760,32 @@
             <p>
               • Maç kartlarına skor girme ve Maçın Adamı oylaması eklendi.<br/>
               • Kadro bölümüne Yedek Kulübesi ve kadro doluluk/eksik bilgisi eklendi.<br/>
-              • Sohbete mesaja yanıt verme (alıntı) özelliği eklendi.<br/>
-              • Yeni mesaj ve gazete haberleri için üst bildirim bandı ve bildirim sesi eklendi.
+              • Sohbete mesaja yanıt verme (alıntı) ve üst bildirim bandı eklendi.
             </p>
           </div>
+        </div>
 
-          <div class="about-card">
-            <h3>🔐 Güvenli Giriş ve Onay Sistemi</h3>
-            <p>
-              Kayıt olan oyuncular önce Gmail adresini doğrular, ardından Bekleme Salonu'na geçer. Yönetici onayı verildiği anda karargaha erişim açılır ve karşılama bilgilendirmesi gönderilir.
-            </p>
+        <hr class="section-divider" />
+
+        <div class="guide-banner">
+          <h3>📘 İman Power FC Resmi Uygulama Nasıl Kullanılır — Özellikleri</h3>
+          <div class="guide-list">
+            <div class="guide-item">
+              <strong>1. Kayıt, Mail Onayı ve Bekleme Salonu</strong>
+              <span>Kayıt olduktan sonra Gmail kutuna gelen doğrulama linkine tıkla ve giriş yap. Yönetici onayladığında Bekleme Salonu otomatik kapanır ve karargah açılır.</span>
+            </div>
+            <div class="guide-item">
+              <strong>2. Sohbet Odaları & Özel Sohbet</strong>
+              <span><strong>Global Sohbet</strong> tüm karargaha açıktır. <strong>Özel Sohbet</strong>'te soldaki listeden bir isme tıklayıp yalnızca o kişiyle yazışabilirsin. <strong>Oyuncu Sohbeti</strong> Misafir rütbesine kapalıdır.</span>
+            </div>
+            <div class="guide-item">
+              <strong>3. Kadro (9) & Oyuncu Kartı</strong>
+              <span>Çimen sahada 9 kişilik dizilişi ve yedek kulübesini görebilir; sağ paneldeki <strong>Benim Oyuncu Kartım</strong> alanından forma numaranı ve mevkiini kaydedebilirsin.</span>
+            </div>
+            <div class="guide-item">
+              <strong>4. Maçlar, İstatistik ve Gazete</strong>
+              <span><strong>Maçlar</strong>'da Maç Tarihi, Antrenman Tarihi ve Maç Sonucu kartlarını takip edip MVP oyu verebilirsin. <strong>İstatistik</strong>'te gol, asist, maç ve 10 üzerinden durum görünür; <strong>Gazete</strong>'de haberlere tek emojiyle tepki bırakabilirsin.</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1838,7 +1808,7 @@
             <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
               <h3 style="font-size:0.9rem; color:var(--gold); margin-bottom:6px;">🏅 Oyuncu Rütbe (Rank) Paneli</h3>
               <p style="font-size:0.74rem; color:var(--silver-muted); margin-bottom:8px;">
-                Rütbeler: <strong>Personel</strong>, <strong>Yetkili</strong>, <strong>Oyuncu</strong>, <strong>Futbolcu</strong>, <strong>Yönetici</strong>, <strong>Kıdemli</strong>, <strong>Misafir</strong>. Fikstür ve Oyuncu Sohbeti Misafir rütbesine kapalıdır.
+                Rütbeler: <strong>Personel</strong>, <strong>Yetkili</strong>, <strong>Oyuncu</strong>, <strong>Futbolcu</strong>, <strong>Yönetici</strong>, <strong>Kıdemli</strong>, <strong>Misafir</strong>. Misafir rütbesi İstatistik tablosunda ve Oyuncu Sohbeti'nde görünmez.
               </p>
               <div id="adminRankList" style="max-height:360px; overflow-y:auto;"></div>
             </div>
@@ -1847,7 +1817,7 @@
           <div class="panel" style="padding:12px;">
             <h3 style="font-size:0.9rem; color:#fff; margin-bottom:6px;">Üye Onay, Mail Takibi, Ban & Çıkarma</h3>
             <p style="font-size:0.74rem; color:var(--silver-muted); margin-bottom:8px;">
-              Kişinin mailini doğrulayıp doğrulamadığını, karargah onayını, mail gönderim durumunu ve rütbe/forma bilgisini aşağıda net görebilirsin.
+              <strong>Çıkar</strong> butonuna bastığında kullanıcı kaydı silinir ve aynı e-posta ile tekrar kayıt açılabilir.
             </p>
             <div id="adminUsersList" style="max-height:460px; overflow-y:auto;"></div>
           </div>
@@ -1896,12 +1866,8 @@
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
-        if (!audioCtx) {
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       } catch (_) {}
     }
 
@@ -1913,9 +1879,7 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1994,21 +1958,12 @@
     }
 
     function switchAppTab(tab) {
-      if (tab === "fixture" && window.__isGuestRank && !window.__isAdminUser) {
-        const g = document.getElementById("globalNotice");
-        if (g) {
-          g.textContent = "Fikstür bölümünü Misafir rütbesindeki hesaplar görüntüleyemez.";
-          g.className = "status-msg show error";
-        }
-        return;
-      }
-
       activeTabName = tab;
       if (tab === "chat") seenChatCount = latestChatCount;
       if (tab === "news") seenNewsCount = latestNewsCount;
       refreshNotifBadges();
 
-      ["chat", "squad", "matches", "fixture", "stats", "news", "about", "admin"].forEach((t) => {
+      ["chat", "squad", "matches", "stats", "news", "about", "admin"].forEach((t) => {
         const cap = t[0].toUpperCase() + t.slice(1);
         const nav = document.getElementById("nav" + cap);
         const view = document.getElementById("view" + cap);
@@ -2017,15 +1972,19 @@
       });
     }
 
-    function fillMatchTemplate(type) {
+    function onMatchCategoryChange(val) {
       const titleEl = document.getElementById("matchTitle");
       const infoEl = document.getElementById("matchInfo");
-      if (type === "match") {
-        titleEl.value = "İman Power FC Maçı";
-        infoEl.value = "Cumartesi 20:00 • Merkez Halı Saha (En az 30 dk önce toplanma)";
+      if (!titleEl || !infoEl) return;
+      if (val === "match") {
+        titleEl.placeholder = "Örn: İman Power FC vs Rakip Takım";
+        infoEl.placeholder = "Örn: Cumartesi 20:00 • Merkez Halı Saha";
+      } else if (val === "training") {
+        titleEl.placeholder = "Örn: Takım Antrenmanı";
+        infoEl.placeholder = "Örn: Çarşamba 19:30 • Taktik & Kondisyon Sahası";
       } else {
-        titleEl.value = "Takım Antrenmanı";
-        infoEl.value = "Çarşamba 19:30 • Kondisyon, Pas ve Taktik Çalışması";
+        titleEl.placeholder = "Örn: İman Power FC - Rakip Maç Sonucu";
+        infoEl.placeholder = "Örn: Skor 5 - 3 • Goller: ...";
       }
     }
   </script>
@@ -2136,7 +2095,6 @@
     let selectedNewsImageData = "";
     let allUsersCache = {};
     let playerStatsCache = {};
-    let entryAnimationPlayed = false;
     const mailInFlight = new Set();
 
     function getUserRank(profileObj, adminFlag) {
@@ -2166,14 +2124,6 @@
       const guest = !isAdmin && rank === "Misafir";
       window.__isGuestRank = guest;
       window.__isAdminUser = isAdmin;
-
-      const navFixture = document.getElementById("navFixture");
-      if (navFixture) {
-        navFixture.classList.toggle("hidden", guest);
-      }
-      if (guest && activeTabName === "fixture") {
-        switchAppTab("chat");
-      }
 
       const roomPlayersBtn = document.getElementById("roomBtnPlayers");
       if (roomPlayersBtn) {
@@ -2213,26 +2163,22 @@
 
     async function sendWelcomeEmailToUser(userObj) {
       const targetEmail = String(userObj?.email || "").trim().toLowerCase();
-      if (!targetEmail) {
-        throw new Error("Alıcı Gmail adresi boş");
-      }
+      if (!targetEmail) throw new Error("Alıcı Gmail adresi boş");
       const playerName = String(userObj?.name || targetEmail.split("@")[0] || "Oyuncu").trim();
       const playerPhone = String(userObj?.phone || "Telefon Yok").trim();
       const loginTime = new Date().toLocaleString("tr-TR");
 
-      const templateParams = {
-        to_email: targetEmail,
-        email: targetEmail,
-        player_name: playerName,
-        name: playerName,
-        player_phone: playerPhone,
-        login_time: loginTime
-      };
-
       return await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        templateParams,
+        {
+          to_email: targetEmail,
+          email: targetEmail,
+          player_name: playerName,
+          name: playerName,
+          player_phone: playerPhone,
+          login_time: loginTime
+        },
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
     }
@@ -2376,7 +2322,6 @@
           return;
         }
 
-        entryAnimationPlayed = false;
         playEntryLogoTransition(() => {
           startLiveUserSession(cred.user.uid, profile, adminCheck);
         });
@@ -2400,7 +2345,7 @@
         const liveData = snapshot.val();
 
         if (!liveData && !adminCheck) {
-          await forceExitToAuth("Hesabın yönetici tarafından kulüpten çıkarıldı.");
+          await forceExitToAuth("Hesabın sistemden çıkarıldı. İstersen aynı Gmail ile yeniden kayıt olabilirsin.");
           return;
         }
 
@@ -2415,7 +2360,6 @@
         isAdmin = adminCheck;
         const rankLabel = getUserRank(profile, adminCheck);
         const isApproved = adminCheck || profile.approved === true;
-        entryAnimationPlayed = true;
 
         if (!isApproved) {
           document.getElementById("authWrapper").classList.add("hidden");
@@ -2452,7 +2396,6 @@
         document.getElementById("addSubBtn").classList.toggle("hidden", !isAdmin);
         document.getElementById("editPinBtn").classList.toggle("hidden", !isAdmin);
         document.getElementById("matchForm").classList.toggle("hidden", !isAdmin);
-        document.getElementById("fixtureForm").classList.toggle("hidden", !isAdmin);
         document.getElementById("statsUpdateForm").classList.toggle("hidden", !isAdmin);
         document.getElementById("newsForm").classList.toggle("hidden", !isAdmin);
 
@@ -2465,16 +2408,15 @@
           listenSquad();
           listenSubs();
           listenMatches();
-          listenFixture();
           listenPlayerStats();
           listenNews();
-          listenDirectoryForPrivateChat();
+          listenDirectoryForUsers();
           if (isAdmin) {
             listenUsersForAdmin();
           }
         } else {
           subscribeChatRoom();
-          populatePrivatePeerSelect();
+          renderWaContactsSidebar();
           populateStatPlayerSelect();
           renderStatsTable();
         }
@@ -2482,18 +2424,9 @@
     }
 
     async function forceExitToAuth(msg = "") {
-      if (unsubUserWatch) {
-        unsubUserWatch();
-        unsubUserWatch = null;
-      }
-      if (unsubChatRoomWatch) {
-        unsubChatRoomWatch();
-        unsubChatRoomWatch = null;
-      }
-      if (unsubAllUsersWatch) {
-        unsubAllUsersWatch();
-        unsubAllUsersWatch = null;
-      }
+      if (unsubUserWatch) { unsubUserWatch(); unsubUserWatch = null; }
+      if (unsubChatRoomWatch) { unsubChatRoomWatch(); unsubChatRoomWatch = null; }
+      if (unsubAllUsersWatch) { unsubAllUsersWatch(); unsubAllUsersWatch = null; }
       currentProfile = null;
       isAdmin = false;
       appInitialized = false;
@@ -2507,16 +2440,14 @@
       document.getElementById("appShell").classList.add("hidden");
       document.getElementById("waitingLounge").classList.add("hidden");
       document.getElementById("authWrapper").classList.remove("hidden");
-      if (msg) {
-        showStatus("authStatus", msg, "error");
-      }
+      if (msg) showStatus("authStatus", msg, "error");
     }
 
     window.logoutUser = async () => {
       await forceExitToAuth("");
     };
 
-    // BENİM OYUNCU KARTIM (FORMA & MEVKİ)
+    // BENİM OYUNCU KARTIM
     document.getElementById("myProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentProfile?.uid) return;
@@ -2556,31 +2487,34 @@
       }
     };
 
-    /* SOHBET ODALARI: GLOBAL / ÖZEL / OYUNCU */
+    /* SOHBET ODALARI: GLOBAL / WHATSAPP ÖZEL SOHBET / OYUNCU */
     function updateChatRoomButtons() {
       document.getElementById("roomBtnGlobal")?.classList.toggle("active", activeChatRoom === "global");
       document.getElementById("roomBtnPrivate")?.classList.toggle("active", activeChatRoom === "private");
       document.getElementById("roomBtnPlayers")?.classList.toggle("active", activeChatRoom === "players");
-      document.getElementById("privatePeerBar")?.classList.toggle("hidden", activeChatRoom !== "private");
 
-      const chatBox = document.getElementById("chatBox");
-      if (chatBox) {
-        chatBox.classList.toggle("wa-mode", activeChatRoom === "private");
-      }
+      const isPrivate = activeChatRoom === "private";
+      document.getElementById("standardChatWrap")?.classList.toggle("hidden", isPrivate);
+      document.getElementById("privateChatWrap")?.classList.toggle("hidden", !isPrivate);
 
       const subEl = document.getElementById("chatRoomSubtitle");
       const inputEl = document.getElementById("chatInput");
+      const peer = allUsersCache[selectedPrivatePeerUid];
+
       if (activeChatRoom === "global") {
         if (subEl) subEl.textContent = "Global Sohbet • Tüm Karargah";
         if (inputEl) inputEl.placeholder = "Global sohbete mesaj yaz...";
-      } else if (activeChatRoom === "private") {
-        const peer = allUsersCache[selectedPrivatePeerUid];
-        if (subEl) {
-          subEl.textContent = peer ? `🔒 Özel Sohbet • ${peer.name}` : "🔒 Özel Sohbet • Kişi Seç";
-        }
-        if (inputEl) {
-          inputEl.placeholder = peer ? `${peer.name} ile özel mesaj yaz...` : "Önce özel sohbet kişisi seç...";
-        }
+      } else if (isPrivate) {
+        if (subEl) subEl.textContent = peer ? `🔒 Özel Sohbet • ${peer.name}` : "🔒 Özel Sohbet • Sol listeden kişi seç";
+        if (inputEl) inputEl.placeholder = peer ? `${peer.name} kişisine özel mesaj yaz...` : "Soldan bir kişiye tıklayarak sohbete gir...";
+        const peerRank = peer ? getUserRank(peer, (peer.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) : "Oyuncu";
+        const peerMeta = getRankMeta(peerRank);
+        const avEl = document.getElementById("waActivePeerAvatar");
+        const nmEl = document.getElementById("waActivePeerName");
+        const sbEl = document.getElementById("waActivePeerSub");
+        if (avEl) avEl.innerHTML = peer ? renderRankAvatarHtml(peerRank) : "💬";
+        if (nmEl) nmEl.textContent = peer ? (peer.name || peer.email) : "Bir kişi seç";
+        if (sbEl) sbEl.textContent = peer ? `${peerRank} • Sadece aranızda görünür` : "Soldaki listeden isme tıkla";
       } else {
         if (subEl) subEl.textContent = "Oyuncu Sohbeti • Misafirler Göremez";
         if (inputEl) inputEl.placeholder = "Oyuncu sohbetine mesaj yaz...";
@@ -2608,47 +2542,58 @@
       activeChatRoom = roomName;
       cancelReply();
       updateChatRoomButtons();
+      renderWaContactsSidebar();
       subscribeChatRoom();
     };
 
-    window.onPrivatePeerChange = (peerUid) => {
+    window.selectPrivatePeer = (peerUid) => {
       selectedPrivatePeerUid = peerUid || "";
       cancelReply();
       updateChatRoomButtons();
+      renderWaContactsSidebar();
       subscribeChatRoom();
     };
 
-    function listenDirectoryForPrivateChat() {
+    function listenDirectoryForUsers() {
       if (unsubAllUsersWatch) {
         unsubAllUsersWatch();
         unsubAllUsersWatch = null;
       }
       unsubAllUsersWatch = onValue(ref(db, "users"), (snap) => {
         allUsersCache = snap.val() || {};
-        populatePrivatePeerSelect();
+        renderWaContactsSidebar();
         populateStatPlayerSelect();
         renderStatsTable();
       });
     }
 
-    function populatePrivatePeerSelect() {
-      const sel = document.getElementById("privatePeerSelect");
-      if (!sel || !currentProfile?.uid) return;
-      const prevVal = selectedPrivatePeerUid || sel.value;
-      sel.innerHTML = '<option value="">Kişi seç...</option>';
+    function renderWaContactsSidebar() {
+      const listEl = document.getElementById("waContactsList");
+      if (!listEl || !currentProfile?.uid) return;
+      listEl.innerHTML = "";
 
-      Object.entries(allUsersCache).forEach(([uid, u]) => {
-        if (uid === currentProfile.uid) return;
-        const opt = document.createElement("option");
-        opt.value = uid;
-        opt.textContent = `${u.name || u.email} (${getUserRank(u, (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase())})`;
-        sel.appendChild(opt);
-      });
-
-      if (prevVal && allUsersCache[prevVal]) {
-        sel.value = prevVal;
-        selectedPrivatePeerUid = prevVal;
+      const peers = Object.entries(allUsersCache).filter(([uid]) => uid !== currentProfile.uid);
+      if (!peers.length) {
+        listEl.innerHTML = '<div style="font-size:0.74rem; color:var(--silver-muted); padding:6px;">Başka kayıtlı kişi yok.</div>';
+        return;
       }
+
+      peers.forEach(([uid, u]) => {
+        const isMainAdmin = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const rName = getUserRank(u, isMainAdmin);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `wa-contact-item ${selectedPrivatePeerUid === uid ? "active" : ""}`;
+        btn.innerHTML = `
+          ${renderRankAvatarHtml(rName)}
+          <div style="min-width:0; flex:1;">
+            <div class="wa-contact-name">${escapeHtml(u.name || u.email)}</div>
+            <div class="wa-contact-sub">${escapeHtml(rName)} • Özel Sohbet</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => selectPrivatePeer(uid));
+        listEl.appendChild(btn);
+      });
       updateChatRoomButtons();
     }
 
@@ -2678,7 +2623,7 @@
 
       const chatPath = getCurrentChatDbPath();
       if (!chatPath) {
-        showStatus("globalNotice", "Özel sohbet için önce bir kişi seçmelisin.", "error");
+        showStatus("globalNotice", "Özel sohbet için soldan bir kişi seçmelisin.", "error");
         return;
       }
 
@@ -2702,10 +2647,14 @@
         unsubChatRoomWatch = null;
       }
 
-      const box = document.getElementById("chatBox");
+      const box = activeChatRoom === "private"
+        ? document.getElementById("privateChatBox")
+        : document.getElementById("standardChatBox");
+      if (!box) return;
+
       const chatPath = getCurrentChatDbPath();
       if (!chatPath) {
-        box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Özel konuşmak istediğin kişiyi yukarıdan seç.</p>';
+        box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Özel sohbet açmak için sol taraftaki listeden bir isme tıkla.</p>';
         return;
       }
 
@@ -2719,9 +2668,7 @@
 
         if (activeChatRoom === "global") {
           latestChatCount = entries.length;
-          if (activeTabName === "chat") {
-            seenChatCount = latestChatCount;
-          }
+          if (activeTabName === "chat") seenChatCount = latestChatCount;
           refreshNotifBadges();
         }
 
@@ -2734,11 +2681,7 @@
               : activeChatRoom === "players"
                 ? "⚽ Oyuncu Sohbeti"
                 : "💬 Global Sohbet";
-            triggerTopNotification(
-              `${roomTag} • ${newestMsg.sender || "Oyuncu"}`,
-              newestMsg.text,
-              "chat"
-            );
+            triggerTopNotification(`${roomTag} • ${newestMsg.sender || "Oyuncu"}`, newestMsg.text, "chat");
           }
         }
         roomInitialized = true;
@@ -2746,7 +2689,7 @@
         chatFirstLoadDone = true;
 
         if (!entries.length) {
-          box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Bu odada henüz mesaj yok. İlk mesajı sen yaz!</p>';
+          box.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz mesaj yok. İlk mesajı sen yaz!</p>';
           return;
         }
 
@@ -2803,7 +2746,7 @@
       });
     }
 
-    /* OYUNCU İSTATİSTİKLERİ */
+    /* OYUNCU İSTATİSTİKLERİ (MİSAFİRLER GÖZÜKMEZ) */
     function listenPlayerStats() {
       onValue(ref(db, "playerStats"), (snap) => {
         playerStatsCache = snap.val() || {};
@@ -2818,15 +2761,16 @@
       sel.innerHTML = '<option value="">Oyuncu seç...</option>';
 
       Object.entries(allUsersCache).forEach(([uid, u]) => {
+        const isMainAdmin = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const rName = getUserRank(u, isMainAdmin);
+        if (rName === "Misafir") return;
         const opt = document.createElement("option");
         opt.value = uid;
-        opt.textContent = `${u.name || u.email} (${getUserRank(u, (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase())})`;
+        opt.textContent = `${u.name || u.email} (${rName})`;
         sel.appendChild(opt);
       });
 
-      if (prev && allUsersCache[prev]) {
-        sel.value = prev;
-      }
+      if (prev && allUsersCache[prev]) sel.value = prev;
     }
 
     window.onStatPlayerSelect = (uid) => {
@@ -2870,13 +2814,17 @@
       if (!tbody) return;
       tbody.innerHTML = "";
 
-      const usersList = Object.entries(allUsersCache);
-      if (!usersList.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--silver-muted);">Henüz kayıtlı oyuncu bulunmuyor.</td></tr>';
+      const eligibleUsers = Object.entries(allUsersCache).filter(([, u]) => {
+        const isMainAdmin = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        return getUserRank(u, isMainAdmin) !== "Misafir";
+      });
+
+      if (!eligibleUsers.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--silver-muted);">Gösterilecek oyuncu bulunmuyor.</td></tr>';
         return;
       }
 
-      usersList
+      eligibleUsers
         .sort(([, a], [, b]) => (a.name || "").localeCompare(b.name || "", "tr"))
         .forEach(([uid, u]) => {
           const isMainAdmin = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -2951,12 +2899,10 @@
       const container = document.getElementById("benchList");
       if (!container) return;
       container.innerHTML = "";
-
       if (!currentSubs.length) {
         container.innerHTML = '<p style="font-size:0.76rem; color:var(--silver-muted);">Yedek oyuncu eklenmemiş.</p>';
         return;
       }
-
       currentSubs.forEach((sub) => {
         const card = document.createElement("div");
         card.className = "list-row";
@@ -2984,10 +2930,7 @@
       const name = prompt("Yedek oyuncunun adı:");
       if (!name || !name.trim()) return;
       const role = prompt("Yedek oyuncunun mevkisi/notu:", "Yedek") || "Yedek";
-      await push(ref(db, "subs9"), {
-        name: name.trim(),
-        role: role.trim()
-      });
+      await push(ref(db, "subs9"), { name: name.trim(), role: role.trim() });
       showStatus("globalNotice", "Yedek oyuncu kulübeye eklendi.", "success");
     };
 
@@ -3023,9 +2966,7 @@
             <span>${escapeHtml(p.role)}</span>
           </div>
         `;
-        if (squadEditMode && isAdmin) {
-          node.addEventListener("click", () => openPlayerEditor(p.id));
-        }
+        if (squadEditMode && isAdmin) node.addEventListener("click", () => openPlayerEditor(p.id));
         container.appendChild(node);
 
         const item = document.createElement("div");
@@ -3052,9 +2993,7 @@
       if (!isAdmin) return;
       squadEditMode = !squadEditMode;
       document.getElementById("editModeHint").style.display = squadEditMode ? "inline" : "none";
-      document.getElementById("toggleEditModeBtn").textContent = squadEditMode
-        ? "✔ Düzenlemeyi Bitir"
-        : "✏️ Düzenleme Modu";
+      document.getElementById("toggleEditModeBtn").textContent = squadEditMode ? "✔ Düzenlemeyi Bitir" : "✏️ Düzenleme Modu";
       if (!squadEditMode) cancelPlayerEdit();
       renderSquadPitch();
     };
@@ -3087,24 +3026,27 @@
       showStatus("globalNotice", "Kadro güncellendi.", "success");
     });
 
-    /* MAÇLAR + KATILIM + EKSİK KADRO UYARISI + SÜRE BİTTİ ("Bitti") + MVP DEVAM */
+    /* MAÇLAR: 3 TİP (MAÇ TARİHİ / ANTRENMAN TARİHİ / MAÇ SONUCU) + RENKLİ KARTLAR + SÜRE BİTTİ + MVP */
     document.getElementById("matchForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
+      const category = document.getElementById("matchCategory").value;
       const title = document.getElementById("matchTitle").value.trim();
       const info = document.getElementById("matchInfo").value.trim();
       if (!title || !info) return;
 
       await push(ref(db, "matches"), {
+        category,
         title,
         info,
-        score: "",
+        score: category === "result" ? info : "",
         expired: false,
         responses: {},
         mvpVotes: {}
       });
       e.target.reset();
-      showStatus("globalNotice", "Maç programı eklendi.", "success");
+      onMatchCategoryChange(document.getElementById("matchCategory").value);
+      showStatus("globalNotice", "Kart yayınlandı.", "success");
     });
 
     function listenMatches() {
@@ -3113,10 +3055,17 @@
         grid.innerHTML = "";
         const data = snapshot.val();
         if (!data) {
-          grid.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Planlanmış maç veya antrenman yok.</p>';
+          grid.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz maç, antrenman veya sonuç kartı eklenmemiş.</p>';
           return;
         }
         Object.entries(data).reverse().forEach(([key, m]) => {
+          const cat = m.category || "match";
+          const catMeta = cat === "training"
+            ? { cls: "kind-training", pillCls: "pill-green", label: "🏃 Antrenman Tarihi" }
+            : cat === "result"
+              ? { cls: "kind-result", pillCls: "pill-gold", label: "🏆 Maç Sonucu" }
+              : { cls: "kind-match", pillCls: "pill-blue", label: "⚽ Maç Tarihi" };
+
           const resp = m.responses || {};
           const coming = Object.values(resp).filter((v) => v === "Geliyorum").length;
           const maybe = Object.values(resp).filter((v) => v === "Belki").length;
@@ -3142,10 +3091,10 @@
 
           const statusPillHtml = isExpired
             ? `<span class="pill pill-red">Bitti</span>`
-            : `<span class="pill pill-green">Aktif</span>`;
+            : `<span class="pill ${catMeta.pillCls}">${catMeta.label}</span>`;
 
           const card = document.createElement("article");
-          card.className = "info-card";
+          card.className = `info-card ${catMeta.cls}`;
           card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <h3>${escapeHtml(m.title)}</h3>
@@ -3153,7 +3102,7 @@
             </div>
             <p>${escapeHtml(m.info)}</p>
             <div class="score-box">
-              <div><strong>⚽ Maç Skoru:</strong> ${m.score ? escapeHtml(m.score) : "Henüz girilmedi"}</div>
+              <div><strong>${cat === "result" ? "🏆 Sonuç:" : "⚽ Maç Skoru:"}</strong> ${m.score ? escapeHtml(m.score) : "Henüz girilmedi"}</div>
               <div style="margin-top:4px; color:#fde68a;"><strong>🏅 Maçın Adamı (Oylama Açık):</strong> ${escapeHtml(leaderMvp)}</div>
             </div>
             <div style="font-size:0.74rem; color:${missingCount > 0 ? "#fde68a" : "#86efac"}; font-weight:700;">
@@ -3165,7 +3114,7 @@
             <div class="rsvp-row"></div>
             <div class="mvp-box"></div>
             <div class="admin-score-slot" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
-            <div class="info-meta"><span>Kadro Katılım & MVP</span></div>
+            <div class="info-meta"><span>${escapeHtml(catMeta.label)} • MVP</span></div>
           `;
 
           const rsvpRow = card.querySelector(".rsvp-row");
@@ -3178,9 +3127,7 @@
             b.addEventListener("click", async () => {
               if (!currentProfile || isExpired) return;
               const safeKey = currentProfile.email.replace(/[.#$/[\]]/g, "_");
-              await update(ref(db, `matches/${key}/responses`), {
-                [safeKey]: stateLabel
-              });
+              await update(ref(db, `matches/${key}/responses`), { [safeKey]: stateLabel });
             });
             rsvpRow.appendChild(b);
           });
@@ -3224,9 +3171,7 @@
               return;
             }
             const safeKey = currentProfile.email.replace(/[.#$/[\]]/g, "_");
-            await update(ref(db, `matches/${key}/mvpVotes`), {
-              [safeKey]: mvpSelect.value
-            });
+            await update(ref(db, `matches/${key}/mvpVotes`), { [safeKey]: mvpSelect.value });
             showStatus("globalNotice", `"${mvpSelect.value}" için Maçın Adamı oyun kaydedildi.`, "success");
           });
           mvpBox.appendChild(mvpSaveBtn);
@@ -3270,59 +3215,7 @@
       });
     }
 
-    /* FİKSTÜR (MİSAFİR HARİÇ HERKES GÖRÜR) */
-    document.getElementById("fixtureForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const title = document.getElementById("fixtureMatchTitle").value.trim();
-      const dateInfo = document.getElementById("fixtureMatchDate").value.trim();
-      if (!title || !dateInfo) return;
-
-      await push(ref(db, "fixture"), {
-        title,
-        dateInfo,
-        createdAt: new Date().toLocaleDateString("tr-TR")
-      });
-      e.target.reset();
-      showStatus("globalNotice", "Karşılaşma fikstüre eklendi.", "success");
-    });
-
-    function listenFixture() {
-      onValue(ref(db, "fixture"), (snapshot) => {
-        const container = document.getElementById("fixtureContent");
-        if (!container) return;
-        container.innerHTML = "";
-        const data = snapshot.val();
-        if (!data) {
-          container.innerHTML = '<p style="font-size:0.8rem; color:var(--silver-muted);">Henüz fikstür maçı eklenmemiş.</p>';
-          return;
-        }
-        Object.entries(data).forEach(([key, f], idx) => {
-          const card = document.createElement("article");
-          card.className = "info-card";
-          card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <span class="pill pill-blue">${idx + 1}. Maç</span>
-              <span style="font-size:0.7rem; color:var(--silver-muted);">${escapeHtml(f.createdAt || "")}</span>
-            </div>
-            <h3>${escapeHtml(f.title)}</h3>
-            <p>📅 ${escapeHtml(f.dateInfo)}</p>
-            <div class="info-meta"><span>Resmi Kulüp Fikstürü</span></div>
-          `;
-          if (isAdmin) {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "btn btn-danger mini-btn";
-            delBtn.textContent = "Sil";
-            delBtn.addEventListener("click", () => remove(ref(db, `fixture/${key}`)));
-            card.querySelector(".info-meta").appendChild(delBtn);
-          }
-          container.appendChild(card);
-        });
-      });
-    }
-
-    /* GAZETE / HABERLER (JPG / GÖRSEL + BİREBİR DÜZEN + HERKESTE TEK EMOJİ TEPKİ) */
+    /* GAZETE / HABERLER */
     function compressImageToDataUrl(file, maxWidth = 820, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -3373,7 +3266,6 @@
       if (!title || !body.trim()) return;
 
       const finalImage = selectedNewsImageData || urlInput || "";
-
       await push(ref(db, "news"), {
         title,
         body,
@@ -3399,20 +3291,14 @@
         const prevCount = latestNewsCount;
         latestNewsCount = entries.length;
 
-        if (activeTabName === "news") {
-          seenNewsCount = latestNewsCount;
-        }
+        if (activeTabName === "news") seenNewsCount = latestNewsCount;
         refreshNotifBadges();
 
         if (newsFirstLoadDone && entries.length > prevCount) {
           const [, newestNews] = entries[entries.length - 1];
           const isOwnNews = currentProfile && newestNews?.authorEmail && newestNews.authorEmail === currentProfile.email;
           if (!isOwnNews && newestNews?.title) {
-            triggerTopNotification(
-              "📰 Gazetede Yeni Haber Var",
-              newestNews.title,
-              "news"
-            );
+            triggerTopNotification("📰 Gazetede Yeni Haber Var", newestNews.title, "news");
           }
         }
         newsFirstLoadDone = true;
@@ -3436,9 +3322,7 @@
           const emojiCounts = {};
           NEWS_EMOJIS.forEach((em) => { emojiCounts[em] = 0; });
           Object.values(reactionsMap).forEach((em) => {
-            if (emojiCounts[em] !== undefined) {
-              emojiCounts[em] += 1;
-            }
+            if (emojiCounts[em] !== undefined) emojiCounts[em] += 1;
           });
 
           card.innerHTML = `
@@ -3458,7 +3342,6 @@
             const isSelected = myChosenEmoji === em;
             btn.className = `emoji-btn ${isSelected ? "selected" : ""}`;
             btn.textContent = `${em} ${emojiCounts[em]}`;
-            btn.title = isSelected ? "Tepkini kaldır" : "Bu habere tek emoji ile tepki ver";
             btn.addEventListener("click", async () => {
               if (!myKey) return;
               const nextEmoji = isSelected ? null : em;
@@ -3554,19 +3437,12 @@
             ? `<span class="pill pill-green">Hoş Geldin Maili: Gitti</span>`
             : `<span class="pill pill-gold">Hoş Geldin Maili: Gönderilmedi</span>`;
 
-          const extraCardText = [
-            u.jerseyNo ? `Forma #${u.jerseyNo}` : "",
-            u.preferredPos || "",
-            u.playerNote || ""
-          ].filter(Boolean).join(" • ");
-
           row.innerHTML = `
             <div style="display:flex; align-items:flex-start; gap:8px;">
               ${renderRankAvatarHtml(currentRank)}
               <div>
                 <strong style="color:#fff;">${escapeHtml(u.name)}</strong>
                 <div style="font-size:0.68rem; color:var(--silver-muted);">${escapeHtml(u.email)} • ${escapeHtml(u.phone || "Telefon Yok")}</div>
-                ${extraCardText ? `<div style="font-size:0.68rem; color:#7dd3fc; margin-top:2px;">🪪 ${escapeHtml(extraCardText)}</div>` : ""}
                 <div class="status-line">
                   ${renderRankBadgeHtml(currentRank)}
                   ${mailBadgeHtml}
@@ -3662,9 +3538,17 @@
             kickBtn.className = "btn btn-danger mini-btn";
             kickBtn.textContent = "Çıkar";
             kickBtn.addEventListener("click", async () => {
-              if (!confirm(`${u.name} (${u.email}) kulüp sisteminden tamamen çıkarılsın mı?`)) return;
+              if (!confirm(`${u.name} (${u.email}) kulüp sisteminden tamamen çıkarılsın mı? İsterse aynı maille yeniden kayıt olabilir.`)) return;
               await remove(ref(db, `users/${uid}`));
-              showStatus("globalNotice", `${u.name} kulüp sisteminden çıkarıldı.`, "success");
+              await remove(ref(db, `playerStats/${uid}`));
+              if (selectedPrivatePeerUid === uid) {
+                selectedPrivatePeerUid = "";
+              }
+              showStatus(
+                "globalNotice",
+                `${u.name} kulüp veritabanından çıkarıldı. Aynı maille tekrar kayıt açılabilir (Firebase Auth'ta eski hesap duruyorsa Auth Users'tan da silinebilir).`,
+                "success"
+              );
             });
             actionWrap.appendChild(kickBtn);
           }
