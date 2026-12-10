@@ -393,6 +393,7 @@
       font-weight: 700;
       font-size: 0.76rem;
       cursor: pointer;
+      text-decoration: none;
       transition: 0.16s;
     }
 
@@ -407,6 +408,13 @@
       color: #fff;
       border-color: transparent;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-btn.game-nav-btn {
+      background: linear-gradient(135deg, #d97706, var(--gold));
+      color: #09111e;
+      border-color: transparent;
+      font-weight: 800;
     }
 
     .notif-badge {
@@ -1279,7 +1287,7 @@
   </style>
 </head>
 <body>
-  <div class="version-badge">v13</div>
+  <div class="version-badge">v14</div>
 
   <!-- GİRİŞ LOGO GEÇİŞ EKRANI -->
   <div id="entrySplash" class="entry-splash" aria-hidden="true">
@@ -1426,6 +1434,9 @@
         <button type="button" class="nav-btn" id="navNews" onclick="switchAppTab('news')">
           📰 Gazete <span id="newsBadge" class="notif-badge hidden">0</span>
         </button>
+        <a href="oyun.html" target="_blank" rel="noopener" class="nav-btn game-nav-btn" id="navGame">
+          🎮 Oyun
+        </a>
         <button type="button" class="nav-btn" id="navAbout" onclick="switchAppTab('about')">
           ℹ️ Hakkında
         </button>
@@ -1716,7 +1727,7 @@
       <section id="viewAbout" class="panel hidden">
         <div class="panel-top">
           <h2>ℹ️ İman Power FC Uygulama Hakkında</h2>
-          <span class="pill pill-gold">Sürüm v13 • Kuruluş 2024</span>
+          <span class="pill pill-gold">Sürüm v14 • Kuruluş 2024</span>
         </div>
 
         <div class="about-card" style="margin-bottom:10px;">
@@ -1727,6 +1738,15 @@
         </div>
 
         <div class="about-grid">
+          <div class="about-card">
+            <h3>🎮 Sürüm v14 Yenilikleri</h3>
+            <p>
+              • Ana site sürümü <strong>v14</strong> olarak yükseltildi.<br/>
+              • Üst menüye <strong>🎮 Oyun</strong> (<code>oyun.html</code>) bölümü eklendi.<br/>
+              • 3D Falso & Frikik Arenası, yükseklik/falso ayarı ve Firebase puan/liderlik kaydı karargaha bağlandı.
+            </p>
+          </div>
+
           <div class="about-card">
             <h3>⚡ Sürüm v13 Yenilikleri</h3>
             <p>
@@ -3571,3 +3591,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
