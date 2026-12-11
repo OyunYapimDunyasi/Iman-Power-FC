@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>İMAN POWER FC | 3D Frikik & Falso Arenası</title>
   <style>
     :root {
@@ -24,15 +24,18 @@
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background:
         radial-gradient(circle at 50% 10%, rgba(37, 99, 235, 0.25), transparent 48%),
         linear-gradient(180deg, #050f22 0%, var(--bg-dark) 100%);
       color: var(--silver);
       min-height: 100dvh;
-      overflow-x: hidden;
     }
 
     .hidden { display: none !important; }
@@ -59,8 +62,8 @@
 
     .crest-ring {
       position: relative;
-      width: 122px;
-      height: 122px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -78,8 +81,8 @@
     }
 
     .intro-logo {
-      width: 108px;
-      height: 108px;
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
@@ -88,18 +91,18 @@
     }
 
     .intro-title {
-      font-size: 1.55rem;
+      font-size: clamp(1.2rem, 4.5vw, 1.55rem);
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       color: #fff;
       text-shadow: 0 4px 24px rgba(56, 189, 248, 0.45);
       animation: riseText 0.8s ease forwards;
     }
 
     .intro-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--gold);
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       opacity: 0.92;
     }
@@ -120,15 +123,15 @@
 
     .badge-top {
       position: fixed;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       z-index: 1000;
       background: rgba(15, 29, 53, 0.96);
       color: var(--gold);
       border: 1px solid rgba(251, 191, 36, 0.55);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
     }
 
@@ -137,7 +140,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .auth-card {
@@ -146,18 +149,18 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .auth-head {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .auth-logo {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
@@ -165,8 +168,8 @@
       box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
     }
 
-    .auth-head h1 { font-size: 1.15rem; color: #fff; letter-spacing: 0.8px; }
-    .auth-head p { font-size: 0.78rem; color: var(--silver-muted); margin-top: 4px; }
+    .auth-head h1 { font-size: 1.12rem; color: #fff; letter-spacing: 0.8px; }
+    .auth-head p { font-size: 0.76rem; color: var(--silver-muted); margin-top: 4px; }
 
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 0.75rem; color: var(--silver-muted); margin-bottom: 4px; }
@@ -174,16 +177,23 @@
     input[type="email"],
     input[type="password"] {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: #fff;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
     input:focus { border-color: var(--accent); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      height: 24px;
+      cursor: pointer;
+    }
 
     .btn {
       padding: 9px 13px;
@@ -215,34 +225,41 @@
     .game-shell {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 12px 12px 24px;
+      padding: 10px 10px 24px;
     }
 
     .topbar {
       background: rgba(8, 17, 33, 0.95);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 14px 10px 92px;
+      padding: 10px 12px 10px 92px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding: 36px 10px 10px;
+      }
     }
 
     .hud-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     .pill {
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 800;
+      white-space: nowrap;
     }
     .pill-gold { background: rgba(251, 191, 36, 0.16); border: 1px solid var(--gold); color: var(--gold); }
     .pill-blue { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--accent); color: #7dd3fc; }
@@ -263,26 +280,29 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .missions-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 5px;
+      margin-bottom: 9px;
     }
 
     .mission-btn {
-      padding: 7px 11px;
+      flex: 1 1 auto;
+      min-width: 64px;
+      padding: 6px 8px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--silver-muted);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
+      text-align: center;
     }
 
     .mission-btn.active {
@@ -305,14 +325,14 @@
       background: rgba(15, 31, 58, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 11px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .canvas-wrap {
@@ -323,6 +343,7 @@
       border: 2px solid rgba(255, 255, 255, 0.35);
       background: #0d2a1b;
       touch-action: none;
+      user-select: none;
     }
 
     canvas {
@@ -330,25 +351,29 @@
       width: 100%;
       height: auto;
       cursor: crosshair;
+      touch-action: none;
     }
 
     .shot-overlay-msg {
       position: absolute;
-      top: 16%;
+      top: 14%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(5, 13, 28, 0.95);
+      max-width: 92%;
+      background: rgba(5, 13, 28, 0.96);
       border: 1px solid var(--gold);
       color: #fff;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: clamp(0.76rem, 2.8vw, 0.92rem);
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.25s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
     }
 
@@ -372,15 +397,16 @@
     .control-box {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .control-title {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       color: #7dd3fc;
       display: flex;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .leader-row {
@@ -400,6 +426,32 @@
       border-color: var(--gold);
       background: rgba(251, 191, 36, 0.1);
     }
+
+    .my-stats-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-mini {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .stat-mini strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .stat-mini span {
+      font-size: 0.66rem;
+      color: var(--silver-muted);
+    }
   </style>
 </head>
 <body>
@@ -412,7 +464,7 @@
     <div class="intro-sub">3D Frikik & Falso Arenası</div>
   </div>
 
-  <div class="badge-top">🎮 OYUN v4 • 3D ARENA</div>
+  <div class="badge-top">🎮 OYUN v5 • 3D ARENA</div>
 
   <div id="authScreen" class="auth-wrap">
     <div class="auth-card">
@@ -440,15 +492,15 @@
   <div id="gameScreen" class="game-shell hidden">
     <header class="topbar">
       <div>
-        <strong style="color:#fff; font-size:0.95rem;">🦅 İMAN POWER FC — 3D FALSO & FRİKİK ARENASI</strong>
-        <div id="playerHeaderSub" style="font-size:0.72rem; color:var(--silver-muted);">Oyuncu</div>
+        <strong style="color:#fff; font-size:0.9rem;">🦅 İMAN POWER FC — 3D FALSO & FRİKİK ARENASI</strong>
+        <div id="playerHeaderSub" style="font-size:0.7rem; color:var(--silver-muted);">Oyuncu</div>
       </div>
 
       <div class="hud-pills">
-        <span class="pill pill-gold" id="hudTotalScore">🏆 Toplam Puan: 0</span>
-        <span class="pill pill-blue" id="hudMissions">🎯 Görev: 1 / 5</span>
+        <span class="pill pill-gold" id="hudTotalScore">🏆 Puan: 0</span>
+        <span class="pill pill-blue" id="hudMissions">🎯 Görev: 1/5</span>
         <span class="pill pill-green" id="hudStreak">🔥 Seri: 0</span>
-        <button type="button" class="btn btn-danger" style="padding:5px 10px; font-size:0.74rem;" id="logoutBtn">Çıkış</button>
+        <button type="button" class="btn btn-danger" style="padding:5px 10px; font-size:0.72rem;" id="logoutBtn">Çıkış</button>
       </div>
     </header>
 
@@ -457,27 +509,27 @@
         <div class="missions-bar" id="missionsBar"></div>
 
         <div class="mission-banner">
-          <div>
+          <div style="flex:1; min-width:200px;">
             <strong id="missionTitle" style="color:#fff;">1. Görev: Baraj Üstü Plase</strong>
-            <div id="missionDesc" style="font-size:0.74rem; color:var(--silver-muted); margin-top:2px;">
-              Topun üzerinden çektiğin ok hangi yöne bakıyorsa top o tarafa gider. Yükseklik ve falsoyu ayarla!
+            <div id="missionDesc" style="font-size:0.73rem; color:var(--silver-muted); margin-top:2px;">
+              Nişan okunu çek ve bırak. Yüksekliği çok artırırsan top üstten/havaya gider!
             </div>
           </div>
-          <button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:0.72rem;" id="resetBallBtn">🔄 Sıfırla</button>
+          <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.72rem;" id="resetBallBtn">🔄 Sıfırla</button>
         </div>
 
         <div class="canvas-wrap">
           <canvas id="pitchCanvas" width="780" height="520"></canvas>
-          <div id="shotOverlayMsg" class="shot-overlay-msg">GOOOOL! +150 PUAN</div>
+          <div id="shotOverlayMsg" class="shot-overlay-msg">GOOOOL! +100 PUAN</div>
         </div>
 
         <div class="controls-row">
           <div class="control-box">
             <div class="control-title">
-              <span>Top Yüksekliği (Aşırma / 3D Z)</span>
-              <span id="heightValueLabel">28 (Orta Yükseklik)</span>
+              <span>Vuruş Yüksekliği (Havaya / Kale)</span>
+              <span id="heightValueLabel">28 (İdeal Yükseklik)</span>
             </div>
-            <input type="range" id="heightSlider" min="8" max="62" value="28" step="1" />
+            <input type="range" id="heightSlider" min="4" max="85" value="28" step="1" />
           </div>
 
           <div class="control-box">
@@ -491,17 +543,33 @@
       </section>
 
       <aside class="panel">
+        <h3 style="font-size:0.92rem; color:var(--gold); margin-bottom:6px;">📊 Benim Oyun Kartım</h3>
+        <div class="my-stats-box">
+          <div class="stat-mini">
+            <strong id="myStatScore">0</strong>
+            <span>Toplam Puan</span>
+          </div>
+          <div class="stat-mini">
+            <strong id="myStatGoals">0</strong>
+            <span>Gol</span>
+          </div>
+          <div class="stat-mini">
+            <strong id="myStatAcc">0%</strong>
+            <span>İsabet</span>
+          </div>
+        </div>
+
         <h3 style="font-size:0.92rem; color:var(--gold); margin-bottom:6px;">🏆 Karargah Oyun Liderliği</h3>
-        <p style="font-size:0.73rem; color:var(--silver-muted); margin-bottom:10px;">
+        <p style="font-size:0.72rem; color:var(--silver-muted); margin-bottom:8px;">
           Puanlar Firebase hesabına otomatik kaydedilir.
         </p>
         <div id="leaderboardList"></div>
 
-        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.74rem; color:var(--silver);">
-          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Kurallar & Puanlar</strong>
-          • <strong>Ok Yönü:</strong> Çektiğin okun gösterdiği noktaya gider.<br/>
-          • <strong>Yükseklik:</strong> Barajı aşmak için yükselt, üst direğe dikkat et.<br/>
-          • <strong>Kaleci:</strong> Şut gelene kadar sabit durur, şut gelince atlar.<br/>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.73rem; color:var(--silver); line-height:1.5;">
+          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Kurallar & Gerçekçi Fizik</strong>
+          • <strong>Dışarı Vuruş:</strong> Dışarı nişan alırsan top gerçekten dışarı gider.<br/>
+          • <strong>Havaya Vuruş:</strong> Yüksekliği çok artırırsan top üst direğin üzerinden havaya gider.<br/>
+          • <strong>Kaleci:</strong> Şut çekilince atlar; kale sabit kalır.<br/>
           • <strong>Puanlar:</strong> Gol <strong>+100</strong> • Falso <strong>+150</strong> • 90 + Falso <strong>+250</strong>
         </div>
       </aside>
@@ -528,7 +596,7 @@
       setTimeout(() => {
         splash.classList.add("fade-out");
         setTimeout(() => splash.remove(), 600);
-      }, 1300);
+      }, 1250);
     });
 
     const firebaseConfig = {
@@ -546,13 +614,13 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    // DÜZGÜN 3D PERSPEKTİF KOORDİNAT SİSTEMİ
-    // depth: 0.12 (kale çizgisi) -> 0.96 (ön ceza sahası önü)
+    // 3D PERSPEKTİF KOORDİNAT SİSTEMİ
     const CENTER_X = 390;
     const GOAL_DEPTH = 0.12;
     const GOAL_HALF_WIDTH = 86;
     const GOAL_HEIGHT_3D = 40;
     const WALL_HEIGHT_3D = 26;
+    const SHOT_STEPS = 44;
 
     function project3D(worldX, depth, heightZ = 0) {
       const t = Math.max(0, Math.min(1, (depth - GOAL_DEPTH) / (1 - GOAL_DEPTH)));
@@ -564,7 +632,6 @@
     }
 
     function unprojectGround(screenX, screenY) {
-      // Ekran koordinatından en yakın saha derinliğini ve worldX değerini bul
       let bestDepth = 0.25;
       let bestDiff = Infinity;
       for (let d = GOAL_DEPTH; d <= 1.0; d += 0.01) {
@@ -610,7 +677,7 @@
         id: 3,
         short: "3. Görev",
         title: "3. Görev: 3 Kişilik Duvar",
-        desc: "3 kişilik barajın üstünden kavisli vur; üst direğin altında kalmaya dikkat et!",
+        desc: "3 kişilik barajın üstünden kavisli vur; çok yükseğe vurursan top üstten dışarı gider!",
         ballWorldX: 10,
         ballDepth: 0.82,
         keeperDiveCap: 40,
@@ -685,6 +752,7 @@
       vx: 0,
       vDepth: 0,
       vz: 0,
+      gravity: 0.22,
       spin: 0,
       moving: false,
       trail: []
@@ -788,9 +856,18 @@
     }
 
     function refreshHud() {
-      document.getElementById("hudTotalScore").textContent = `🏆 Toplam Puan: ${gameStats.totalScore}`;
-      document.getElementById("hudMissions").textContent = `🎯 Görev: ${activeMissionId} / ${MISSIONS.length}`;
+      document.getElementById("hudTotalScore").textContent = `🏆 Puan: ${gameStats.totalScore}`;
+      document.getElementById("hudMissions").textContent = `🎯 Görev: ${activeMissionId}/${MISSIONS.length}`;
       document.getElementById("hudStreak").textContent = `🔥 Seri: ${streak}`;
+
+      const acc = gameStats.shots > 0 ? Math.round((gameStats.goals / gameStats.shots) * 100) : 0;
+      const scEl = document.getElementById("myStatScore");
+      const glEl = document.getElementById("myStatGoals");
+      const acEl = document.getElementById("myStatAcc");
+      if (scEl) scEl.textContent = String(gameStats.totalScore);
+      if (glEl) glEl.textContent = String(gameStats.goals);
+      if (acEl) acEl.textContent = `${acc}%`;
+
       renderMissionButtons();
     }
 
@@ -856,7 +933,7 @@
 
     heightSlider.addEventListener("input", () => {
       const h = Number(heightSlider.value);
-      const desc = h < 22 ? "Alçak" : h > 42 ? "Yüksek" : "Orta Yükseklik";
+      const desc = h < 18 ? "Alçak" : h <= 42 ? "İdeal Yükseklik" : h <= 58 ? "Yüksek (90)" : "Çok Yüksek (Havaya)";
       document.getElementById("heightValueLabel").textContent = `${h} (${desc})`;
     });
 
@@ -883,46 +960,48 @@
       };
     }
 
-    // KULLANICI NEREYE ÇEKERSE OK O TARAFA GİDER
     function buildShotFromTarget(targetScreenX, targetScreenY) {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
       const ground = unprojectGround(targetScreenX, targetScreenY);
 
       const depthSpan = Math.max(0.25, ball.depth - GOAL_DEPTH);
-      const steps = 44;
-      const vDepth = -(depthSpan / steps);
+      const vDepth = -(depthSpan / SHOT_STEPS);
 
-      // Kullanıcının çektiği worldX hedefi
-      const aimedWorldX = Math.max(-210, Math.min(210, ground.worldX));
+      // Dışarı vurulursa top gerçekten dışarı gider
+      const aimedWorldX = Math.max(-340, Math.min(340, ground.worldX));
       const curveVal = Number(curveSlider.value) / 100;
       const spinAcc = curveVal * 0.14;
 
-      // Falso kavisinin kale çizgisine kadar toplam yatay sapması
-      const totalCurveShift = 0.5 * spinAcc * steps * steps;
-      const vx = (aimedWorldX - ball.worldX - totalCurveShift) / steps;
+      const totalCurveShift = 0.5 * spinAcc * SHOT_STEPS * SHOT_STEPS;
+      const vx = (aimedWorldX - ball.worldX - totalCurveShift) / SHOT_STEPS;
 
-      // Seçilen yükseklik (peakZ) ile parabolik dikey hız (vz)
-      const peakZ = Number(heightSlider.value);
-      const gravity = 0.22;
-      const vz = Math.sqrt(2 * gravity * peakZ);
+      // Yükseklik ayarı: barajı aşacak kavisli uçuş + hedef çizgisinde gerçekçi yükseklik
+      const sliderHeight = Number(heightSlider.value);
+      const gravity = 0.16;
+      const wallClearBonus = m.wall.length > 0 ? 22 : 6;
+      const targetHeightAtGoal = Math.max(2, sliderHeight * 0.88);
+      const peakHeight = Math.max(targetHeightAtGoal, Math.min(sliderHeight, wallClearBonus + sliderHeight * 0.35));
 
-      // Kaleci başlangıç çizgisine göre atlar; sert falsolarda kaleci yanıltılabilir
-      const keeperGuess = Math.max(-75, Math.min(75, ball.worldX + vx * steps * 0.6));
+      // Parabolik dikey hız: kale çizgisinde tam targetHeightAtGoal seviyesine ulaşacak şekilde
+      const vz = (targetHeightAtGoal + 0.5 * gravity * SHOT_STEPS * SHOT_STEPS) / SHOT_STEPS;
+
+      const keeperGuess = Math.max(-75, Math.min(75, ball.worldX + vx * SHOT_STEPS * 0.65));
       const clampedKeeperTarget = Math.max(
         -m.keeperDiveCap,
         Math.min(m.keeperDiveCap, keeperGuess)
       );
 
-      return { vx, vDepth, vz, gravity, spinAcc, clampedKeeperTarget, m };
+      return { vx, vDepth, vz, gravity, spinAcc, peakHeight, clampedKeeperTarget, m };
     }
 
     canvas.addEventListener("pointerdown", (e) => {
       if (shooter.state !== "idle" || ball.moving) return;
+      canvas.setPointerCapture?.(e.pointerId);
       const pt = getCanvasCoords(e);
       isAiming = true;
       aimTarget = {
-        x: Math.min(755, Math.max(25, pt.x)),
-        y: Math.min(500, Math.max(25, pt.y))
+        x: Math.min(765, Math.max(15, pt.x)),
+        y: Math.min(505, Math.max(15, pt.y))
       };
     });
 
@@ -930,8 +1009,8 @@
       if (!isAiming || shooter.state !== "idle") return;
       const pt = getCanvasCoords(e);
       aimTarget = {
-        x: Math.min(755, Math.max(25, pt.x)),
-        y: Math.min(500, Math.max(25, pt.y))
+        x: Math.min(765, Math.max(15, pt.x)),
+        y: Math.min(505, Math.max(15, pt.y))
       };
     });
 
@@ -941,6 +1020,10 @@
       pendingShot = buildShotFromTarget(aimTarget.x, aimTarget.y);
       shooter.state = "running";
       shooter.runProgress = 0;
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+      isAiming = false;
     });
 
     async function handleShotFinished(isGoal, reasonText) {
@@ -996,7 +1079,6 @@
     function updatePhysics() {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
-      // Oyuncu koşup topa vurur
       if (shooter.state === "running" && pendingShot) {
         shooter.runProgress = Math.min(1, shooter.runProgress + 0.09);
         const startX = m.ballWorldX - 24;
@@ -1011,11 +1093,11 @@
           ball.vx = pendingShot.vx;
           ball.vDepth = pendingShot.vDepth;
           ball.vz = pendingShot.vz;
+          ball.gravity = pendingShot.gravity;
           ball.spin = pendingShot.spinAcc;
           ball.moving = true;
           ball.trail = [];
 
-          // Kaleci şut anında sabit durduğu yerden atlar
           keeper.diving = true;
           keeper.diveProgress = 0;
           keeper.startWorldX = 0;
@@ -1046,10 +1128,10 @@
       ball.vx += ball.spin;
       ball.worldX += ball.vx;
       ball.depth += ball.vDepth;
-      ball.vz -= 0.22;
+      ball.vz -= ball.gravity;
       ball.z = Math.max(0, ball.z + ball.vz);
 
-      // Baraj çarpma / üstten aşma kontrolü
+      // Baraj kontrolü
       for (const w of m.wall) {
         if (Math.abs(ball.depth - w.depth) < 0.032 && Math.abs(ball.worldX - w.worldX) < 20) {
           if (ball.z < WALL_HEIGHT_3D) {
@@ -1059,7 +1141,7 @@
         }
       }
 
-      // Kaleci kurtarış kontrolü
+      // Kaleci kontrolü
       if (Math.abs(ball.depth - GOAL_DEPTH) < 0.028) {
         if (Math.abs(ball.worldX - keeper.worldX) <= 22 && ball.z <= 25) {
           handleShotFinished(false, "🧤 Kaleci Kurtardı!");
@@ -1076,15 +1158,15 @@
           handleShotFinished(true, "GOOOOL!");
           return;
         } else if (insidePosts && !underBar) {
-          handleShotFinished(false, "⬆️ Üst Direk Üstü Aut! Yüksekliği azalt.");
+          handleShotFinished(false, "⬆️ Havaya / Üstten Dışarı Gitti!");
           return;
         } else {
-          handleShotFinished(false, "❌ Kale Dışı / Direk! Oku kale içine çek.");
+          handleShotFinished(false, "❌ Dışarı Gitti! Oku kale içine çek.");
           return;
         }
       }
 
-      if (Math.abs(ball.worldX) > 260 || ball.depth > 1.05) {
+      if (Math.abs(ball.worldX) > 250 || ball.depth > 1.05) {
         handleShotFinished(false, "❌ Dışarı Gitti!");
       }
     }
@@ -1128,7 +1210,6 @@
     function draw3DPitch() {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
-      // Temiz arka plan & çim şeritleri
       ctx.fillStyle = "#081c34";
       ctx.fillRect(0, 0, canvas.width, 92);
 
@@ -1142,7 +1223,6 @@
         ctx.fillRect(0, p1.y, canvas.width, Math.max(2, p2.y - p1.y + 2));
       }
 
-      // Simetrik saha kenarları ve düzgün ceza sahası
       const goalLineL = project3D(-220, GOAL_DEPTH, 0);
       const goalLineR = project3D(220, GOAL_DEPTH, 0);
       const touchNearL = project3D(-340, 0.98, 0);
@@ -1159,7 +1239,6 @@
       ctx.lineTo(touchNearR.x, touchNearR.y);
       ctx.stroke();
 
-      // Düzgün 3D Ceza Sahası
       const penFarL = project3D(-145, GOAL_DEPTH, 0);
       const penFarR = project3D(145, GOAL_DEPTH, 0);
       const penNearL = project3D(-190, 0.54, 0);
@@ -1172,7 +1251,7 @@
       ctx.lineTo(penFarR.x, penFarR.y);
       ctx.stroke();
 
-      // 3D Kale
+      // Sabit 3D Kale
       const postLB = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
       const postRB = project3D(GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
       const postLT = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, GOAL_HEIGHT_3D);
@@ -1196,7 +1275,6 @@
       ctx.lineTo(postRB.x, postRB.y);
       ctx.stroke();
 
-      // Derinlik sıralı çizim
       const entities = [];
       const keeperJump = keeper.diving ? Math.sin(keeper.diveProgress * Math.PI) * 10 : 0;
       const keeperTilt = keeper.diving ? keeper.diveDir * Math.sin(keeper.diveProgress * Math.PI) * 0.85 : 0;
@@ -1252,12 +1330,12 @@
       entities.sort((a, b) => a.depth - b.depth);
       entities.forEach((ent) => ent.draw());
 
-      // OK GÖSTERGESİ: Doğrudan çektiğin hedef noktaya uzanır
       if (isAiming && shooter.state === "idle") {
         const bProj = project3D(ball.worldX, ball.depth, 0);
         const curveVal = Number(curveSlider.value);
+        const heightLift = (Number(heightSlider.value) - 28) * 0.65;
         const ctrlX = (bProj.x + aimTarget.x) / 2 + curveVal * 0.65;
-        const ctrlY = (bProj.y + aimTarget.y) / 2;
+        const ctrlY = (bProj.y + aimTarget.y) / 2 - heightLift;
 
         ctx.strokeStyle = "#fbbf24";
         ctx.lineWidth = 3.5;
@@ -1266,7 +1344,6 @@
         ctx.quadraticCurveTo(ctrlX, ctrlY, aimTarget.x, aimTarget.y);
         ctx.stroke();
 
-        // Ok ucu
         const angle = Math.atan2(aimTarget.y - ctrlY, aimTarget.x - ctrlX);
         ctx.fillStyle = "#fbbf24";
         ctx.beginPath();
@@ -1327,3 +1404,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
