@@ -223,7 +223,7 @@
     .status-msg.error { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fecaca; }
 
     .game-shell {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 10px 10px 24px;
     }
@@ -267,7 +267,7 @@
 
     .game-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr) 325px;
       gap: 12px;
       align-items: start;
     }
@@ -293,13 +293,13 @@
 
     .mission-btn {
       flex: 1 1 auto;
-      min-width: 64px;
-      padding: 6px 8px;
+      min-width: 68px;
+      padding: 6px 7px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--silver-muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -341,7 +341,7 @@
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.35);
-      background: #0d2a1b;
+      background: #07192d;
       touch-action: none;
       user-select: none;
     }
@@ -375,9 +375,98 @@
       overflow: hidden;
       text-overflow: ellipsis;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      z-index: 10;
     }
 
     .shot-overlay-msg.show { opacity: 1; }
+
+    /* HIZ / GÜÇ SEÇİM KATMANI (SARSINTILI KIRMIZI DİKDÖRTGEN + YUKARI AŞAĞI OK) */
+    .power-meter-overlay {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(4, 10, 22, 0.9);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      border-radius: 14px;
+      padding: 10px 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .power-meter-label {
+      font-size: 0.66rem;
+      font-weight: 900;
+      color: #fca5a5;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .red-shake-box {
+      position: relative;
+      width: 34px;
+      height: 176px;
+      border-radius: 8px;
+      border: 2px solid #ef4444;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.36) 0%, rgba(185, 28, 28, 0.22) 55%, rgba(127, 29, 29, 0.35) 100%);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 0 12px rgba(239, 68, 68, 0.35);
+      overflow: hidden;
+    }
+
+    .sweet-zone-bar {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 18%;
+      height: 26%;
+      background: rgba(251, 191, 36, 0.25);
+      border-top: 1.5px dashed var(--gold);
+      border-bottom: 1.5px dashed var(--gold);
+    }
+
+    .moving-speed-arrow {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .moving-speed-arrow::before {
+      content: "◄";
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-shadow: 0 0 8px #ef4444;
+      margin-right: 18px;
+    }
+
+    .moving-speed-arrow::after {
+      content: "►";
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-shadow: 0 0 8px #ef4444;
+    }
+
+    .power-lock-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #fca5a5;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     .controls-row {
       margin-top: 10px;
@@ -392,6 +481,14 @@
 
     @media (max-width: 640px) {
       .controls-row { grid-template-columns: 1fr; }
+      .power-meter-overlay {
+        right: 8px;
+        padding: 8px 6px;
+      }
+      .red-shake-box {
+        width: 28px;
+        height: 144px;
+      }
     }
 
     .control-box {
@@ -464,7 +561,7 @@
     <div class="intro-sub">3D Frikik & Falso Arenası</div>
   </div>
 
-  <div class="badge-top">🎮 OYUN v5 • 3D ARENA</div>
+  <div class="badge-top">🎮 OYUN v6 • 3D PRO ARENA</div>
 
   <div id="authScreen" class="auth-wrap">
     <div class="auth-card">
@@ -498,7 +595,7 @@
 
       <div class="hud-pills">
         <span class="pill pill-gold" id="hudTotalScore">🏆 Puan: 0</span>
-        <span class="pill pill-blue" id="hudMissions">🎯 Görev: 1/5</span>
+        <span class="pill pill-blue" id="hudMissions">🎯 Görev: 1/8</span>
         <span class="pill pill-green" id="hudStreak">🔥 Seri: 0</span>
         <button type="button" class="btn btn-danger" style="padding:5px 10px; font-size:0.72rem;" id="logoutBtn">Çıkış</button>
       </div>
@@ -512,7 +609,7 @@
           <div style="flex:1; min-width:200px;">
             <strong id="missionTitle" style="color:#fff;">1. Görev: Baraj Üstü Plase</strong>
             <div id="missionDesc" style="font-size:0.73rem; color:var(--silver-muted); margin-top:2px;">
-              Nişan okunu çek ve bırak. Yüksekliği çok artırırsan top üstten/havaya gider!
+              Nişan okunu çek ve bırak; ardından kırmızı hız çubuğunda oku yakala ve VUR!
             </div>
           </div>
           <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:0.72rem;" id="resetBallBtn">🔄 Sıfırla</button>
@@ -521,15 +618,25 @@
         <div class="canvas-wrap">
           <canvas id="pitchCanvas" width="780" height="520"></canvas>
           <div id="shotOverlayMsg" class="shot-overlay-msg">GOOOOL! +100 PUAN</div>
+
+          <!-- SARSINTILI KIRMIZI HIZ GÖSTERGESİ + YUKARI AŞAĞI HIZ OKU -->
+          <div id="powerMeterOverlay" class="power-meter-overlay hidden">
+            <div class="power-meter-label">⚡ HIZ</div>
+            <div id="redShakeBox" class="red-shake-box">
+              <div class="sweet-zone-bar" title="Yüksek Hız Bölgesi"></div>
+              <div id="movingSpeedArrow" class="moving-speed-arrow" style="top:50%;"></div>
+            </div>
+            <button type="button" id="lockPowerBtn" class="power-lock-btn">VUR!</button>
+          </div>
         </div>
 
         <div class="controls-row">
           <div class="control-box">
             <div class="control-title">
-              <span>Vuruş Yüksekliği (Havaya / Kale)</span>
-              <span id="heightValueLabel">28 (İdeal Yükseklik)</span>
+              <span>Vuruş Yüksekliği (Yerden / 90 / Hava)</span>
+              <span id="heightValueLabel">26 (İdeal Yükseklik)</span>
             </div>
-            <input type="range" id="heightSlider" min="4" max="85" value="28" step="1" />
+            <input type="range" id="heightSlider" min="2" max="85" value="26" step="1" />
           </div>
 
           <div class="control-box">
@@ -566,10 +673,11 @@
         <div id="leaderboardList"></div>
 
         <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.73rem; color:var(--silver); line-height:1.5;">
-          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Kurallar & Gerçekçi Fizik</strong>
-          • <strong>Dışarı Vuruş:</strong> Dışarı nişan alırsan top gerçekten dışarı gider.<br/>
-          • <strong>Havaya Vuruş:</strong> Yüksekliği çok artırırsan top üst direğin üzerinden havaya gider.<br/>
-          • <strong>Kaleci:</strong> Şut çekilince atlar; kale sabit kalır.<br/>
+          <strong style="color:#7dd3fc; display:block; margin-bottom:4px;">⚡ Kurallar & 3D Fizik</strong>
+          • <strong>Hız Oku:</strong> Oku bırakınca kırmızı çubukta yukarı-aşağı inen oku yakala (veya çubuğa bas/boşluk).<br/>
+          • <strong>Yavaş Vuruş:</strong> Düşük hızda top barajda kalır veya kaleciye kolay gelir.<br/>
+          • <strong>Alçak Vuruş:</strong> Yükseklik çok azsa barajdaki oyunculara çarpar.<br/>
+          • <strong>Kaleci:</strong> Top yaklaşınca (mesafe eşiğinde) gerçek hedef yönüne atlar.<br/>
           • <strong>Puanlar:</strong> Gol <strong>+100</strong> • Falso <strong>+150</strong> • 90 + Falso <strong>+250</strong>
         </div>
       </aside>
@@ -596,7 +704,7 @@
       setTimeout(() => {
         splash.classList.add("fade-out");
         setTimeout(() => splash.remove(), 600);
-      }, 1250);
+      }, 1200);
     });
 
     const firebaseConfig = {
@@ -620,12 +728,12 @@
     const GOAL_HALF_WIDTH = 86;
     const GOAL_HEIGHT_3D = 40;
     const WALL_HEIGHT_3D = 26;
-    const SHOT_STEPS = 44;
+    const TOTAL_MISSIONS = 8;
 
     function project3D(worldX, depth, heightZ = 0) {
       const t = Math.max(0, Math.min(1, (depth - GOAL_DEPTH) / (1 - GOAL_DEPTH)));
       const scale = 0.44 + t * 0.56;
-      const groundY = 92 + Math.pow(t, 0.88) * 395;
+      const groundY = 96 + Math.pow(t, 0.88) * 392;
       const screenX = CENTER_X + worldX * scale;
       const screenY = groundY - heightZ * scale;
       return { x: screenX, y: screenY, groundY, scale };
@@ -652,22 +760,24 @@
         id: 1,
         short: "1. Görev",
         title: "1. Görev: Baraj Üstü Plase",
-        desc: "Okun gösterdiği köşeye nişan al, yüksekliği barajı aşacak şekilde ayarla ve kaleciyi avla.",
+        desc: "Nişanı ayarla, hız okunu yakala ve tek kişilik barajın üstünden kaleciyi avla.",
         ballWorldX: 0,
         ballDepth: 0.74,
-        keeperDiveCap: 32,
-        keeperSpeed: 0.048,
+        keeperDiveCap: 34,
+        keeperSpeed: 0.075,
+        keeperTriggerDepth: 0.34,
         wall: [{ worldX: 0, depth: 0.45 }]
       },
       {
         id: 2,
         short: "2. Görev",
         title: "2. Görev: Sol Çapraz Falso",
-        desc: "Sol çaprazdan oku sağ köşeye çek, falso ver ve atlayan kalecinin yanından ağlara gönder.",
+        desc: "Sol çaprazdan sağ köşeye falso ver; hızı iyi tutturamazsan top barajda kalır!",
         ballWorldX: -95,
         ballDepth: 0.78,
-        keeperDiveCap: 36,
-        keeperSpeed: 0.055,
+        keeperDiveCap: 38,
+        keeperSpeed: 0.082,
+        keeperTriggerDepth: 0.35,
         wall: [
           { worldX: -48, depth: 0.47 },
           { worldX: -20, depth: 0.47 }
@@ -677,11 +787,12 @@
         id: 3,
         short: "3. Görev",
         title: "3. Görev: 3 Kişilik Duvar",
-        desc: "3 kişilik barajın üstünden kavisli vur; çok yükseğe vurursan top üstten dışarı gider!",
+        desc: "3 kişilik duvarı aşmak için orta-üst yükseklik ve sağlam hız gerekli.",
         ballWorldX: 10,
         ballDepth: 0.82,
-        keeperDiveCap: 40,
-        keeperSpeed: 0.062,
+        keeperDiveCap: 42,
+        keeperSpeed: 0.088,
+        keeperTriggerDepth: 0.36,
         wall: [
           { worldX: -18, depth: 0.49 },
           { worldX: 10, depth: 0.49 },
@@ -692,11 +803,12 @@
         id: 4,
         short: "4. Görev",
         title: "4. Görev: Sağ Çapraz Ters Falso",
-        desc: "Sağ çaprazdan sola falso vererek kaleciyi ters köşede bırak.",
+        desc: "Sağ çaprazdan sola kavis vererek kaleciyi doğru mesafede ters köşede bırak.",
         ballWorldX: 95,
         ballDepth: 0.78,
-        keeperDiveCap: 44,
-        keeperSpeed: 0.068,
+        keeperDiveCap: 45,
+        keeperSpeed: 0.094,
+        keeperTriggerDepth: 0.36,
         wall: [
           { worldX: 22, depth: 0.47 },
           { worldX: 50, depth: 0.47 }
@@ -705,17 +817,67 @@
       {
         id: 5,
         short: "5. Görev",
-        title: "5. Görev: Final — 90'a Falso",
-        desc: "4 kişilik baraj ve refleks kaleci! Doğru yükseklik ve falsoyla 90'ı bul.",
+        title: "5. Görev: 90'a Falso",
+        desc: "4 kişilik baraj ve çevik kaleci! Yüksek hız + falso ile üst köşeyi zorla.",
         ballWorldX: -15,
         ballDepth: 0.86,
-        keeperDiveCap: 48,
-        keeperSpeed: 0.075,
+        keeperDiveCap: 50,
+        keeperSpeed: 0.1,
+        keeperTriggerDepth: 0.37,
         wall: [
           { worldX: -45, depth: 0.52 },
           { worldX: -17, depth: 0.52 },
           { worldX: 11, depth: 0.52 },
           { worldX: 39, depth: 0.52 }
+        ]
+      },
+      {
+        id: 6,
+        short: "6. Görev",
+        title: "6. Görev: Yerden / Alçak Sızma",
+        desc: "Baraj boşluğundan veya yanından alçak hızla köşeye sızdır!",
+        ballWorldX: -75,
+        ballDepth: 0.76,
+        keeperDiveCap: 46,
+        keeperSpeed: 0.096,
+        keeperTriggerDepth: 0.33,
+        wall: [
+          { worldX: -42, depth: 0.46 },
+          { worldX: -14, depth: 0.46 }
+        ]
+      },
+      {
+        id: 7,
+        short: "7. Görev",
+        title: "7. Görev: Uzak Frikik & Refleks",
+        desc: "Uzaktan vuruş! Düşük hızla vurursan top baraja veya kaleciden önce yere takılır.",
+        ballWorldX: 45,
+        ballDepth: 0.92,
+        keeperDiveCap: 54,
+        keeperSpeed: 0.108,
+        keeperTriggerDepth: 0.38,
+        wall: [
+          { worldX: 12, depth: 0.56 },
+          { worldX: 38, depth: 0.56 },
+          { worldX: 64, depth: 0.56 }
+        ]
+      },
+      {
+        id: 8,
+        short: "8. Görev",
+        title: "8. Görev: Şampiyonlar Finali",
+        desc: "5 kişilik duvar ve üst düzey kaleci! Kusursuz hız, yükseklik ve falsoyla finali al.",
+        ballWorldX: 0,
+        ballDepth: 0.90,
+        keeperDiveCap: 58,
+        keeperSpeed: 0.115,
+        keeperTriggerDepth: 0.39,
+        wall: [
+          { worldX: -54, depth: 0.54 },
+          { worldX: -27, depth: 0.54 },
+          { worldX: 0, depth: 0.54 },
+          { worldX: 27, depth: 0.54 },
+          { worldX: 54, depth: 0.54 }
         ]
       }
     ];
@@ -737,8 +899,19 @@
     const canvas = document.getElementById("pitchCanvas");
     const ctx = canvas.getContext("2d");
 
+    // Hız / güç göstergesi durumu
+    const powerMeterOverlay = document.getElementById("powerMeterOverlay");
+    const redShakeBox = document.getElementById("redShakeBox");
+    const movingSpeedArrow = document.getElementById("movingSpeedArrow");
+    const lockPowerBtn = document.getElementById("lockPowerBtn");
+
+    let isPowerSelecting = false;
+    let speedCursor = 0.5; // 0 (üst - en yüksek hız) .. 1 (alt - en yavaş)
+    let speedDir = -1;
+    let selectedAimCoords = { x: 390, y: 120 };
+
     const shooter = {
-      state: "idle",
+      state: "idle", // idle | selecting_power | running | kicked | done
       worldX: -24,
       depth: 0.88,
       runProgress: 0,
@@ -752,7 +925,7 @@
       vx: 0,
       vDepth: 0,
       vz: 0,
-      gravity: 0.22,
+      gravity: 0.16,
       spin: 0,
       moving: false,
       trail: []
@@ -813,7 +986,7 @@
           totalScore: Number(savedScore.totalScore || 0),
           goals: Number(savedScore.goals || 0),
           shots: Number(savedScore.shots || 0),
-          unlockedMission: Math.min(5, Math.max(1, Number(savedScore.unlockedMission || 1))),
+          unlockedMission: Math.min(TOTAL_MISSIONS, Math.max(1, Number(savedScore.unlockedMission || 1))),
           completedMissions: savedScore.completedMissions || {}
         };
 
@@ -857,7 +1030,7 @@
 
     function refreshHud() {
       document.getElementById("hudTotalScore").textContent = `🏆 Puan: ${gameStats.totalScore}`;
-      document.getElementById("hudMissions").textContent = `🎯 Görev: ${activeMissionId}/${MISSIONS.length}`;
+      document.getElementById("hudMissions").textContent = `🎯 Görev: ${activeMissionId}/${TOTAL_MISSIONS}`;
       document.getElementById("hudStreak").textContent = `🔥 Seri: ${streak}`;
 
       const acc = gameStats.shots > 0 ? Math.round((gameStats.goals / gameStats.shots) * 100) : 0;
@@ -896,7 +1069,13 @@
       refreshHud();
     }
 
+    function hidePowerMeter() {
+      isPowerSelecting = false;
+      powerMeterOverlay.classList.add("hidden");
+    }
+
     function resetRound() {
+      hidePowerMeter();
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
       ball.worldX = m.ballWorldX;
       ball.depth = m.ballDepth;
@@ -933,7 +1112,7 @@
 
     heightSlider.addEventListener("input", () => {
       const h = Number(heightSlider.value);
-      const desc = h < 18 ? "Alçak" : h <= 42 ? "İdeal Yükseklik" : h <= 58 ? "Yüksek (90)" : "Çok Yüksek (Havaya)";
+      const desc = h < 14 ? "Çok Alçak (Yerden)" : h <= 42 ? "İdeal Yükseklik" : h <= 58 ? "Yüksek (90)" : "Çok Yüksek (Havaya)";
       document.getElementById("heightValueLabel").textContent = `${h} (${desc})`;
     });
 
@@ -949,7 +1128,7 @@
       el.style.borderColor = color;
       el.classList.add("show");
       if (overlayTimeout) clearTimeout(overlayTimeout);
-      overlayTimeout = setTimeout(() => el.classList.remove("show"), 2100);
+      overlayTimeout = setTimeout(() => el.classList.remove("show"), 2150);
     }
 
     function getCanvasCoords(evt) {
@@ -960,38 +1139,87 @@
       };
     }
 
-    function buildShotFromTarget(targetScreenX, targetScreenY) {
+    function startPowerSelection(targetX, targetY) {
+      selectedAimCoords = { x: targetX, y: targetY };
+      shooter.state = "selecting_power";
+      isPowerSelecting = true;
+      speedCursor = 0.75;
+      speedDir = -1;
+      powerMeterOverlay.classList.remove("hidden");
+      showBannerMessage("⚡ Hız okunu yukarıda yakala ve VUR!", "#ef4444");
+    }
+
+    function commitShotWithPower(powerRatio) {
+      if (!isPowerSelecting) return;
+      hidePowerMeter();
+      const clampedPower = Math.max(0.2, Math.min(1.0, powerRatio));
+      pendingShot = buildShotFromTarget(selectedAimCoords.x, selectedAimCoords.y, clampedPower);
+      shooter.state = "running";
+      shooter.runProgress = 0;
+    }
+
+    lockPowerBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      // speedCursor 0 => en güçlü (1.0), 1 => en zayıf (0.2)
+      const power = 1 - speedCursor * 0.8;
+      commitShotWithPower(power);
+    });
+
+    redShakeBox.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      const power = 1 - speedCursor * 0.8;
+      commitShotWithPower(power);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && isPowerSelecting) {
+        e.preventDefault();
+        const power = 1 - speedCursor * 0.8;
+        commitShotWithPower(power);
+      }
+    });
+
+    function buildShotFromTarget(targetScreenX, targetScreenY, powerRatio) {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
       const ground = unprojectGround(targetScreenX, targetScreenY);
 
       const depthSpan = Math.max(0.25, ball.depth - GOAL_DEPTH);
-      const vDepth = -(depthSpan / SHOT_STEPS);
+      // Hız arttıkça adımlar kısalır (top daha hızlı gider), yavaş vurulursa adımlar uzar (top yavaş/kısa kalır)
+      const steps = Math.round(62 - powerRatio * 24); // 38 .. 62 adım
+      const reachFactor = 0.58 + powerRatio * 0.42; // yavaş vuruşta top mesafeyi tam tamamlayamaz
+      const vDepth = -((depthSpan * reachFactor) / steps);
 
-      // Dışarı vurulursa top gerçekten dışarı gider
       const aimedWorldX = Math.max(-340, Math.min(340, ground.worldX));
       const curveVal = Number(curveSlider.value) / 100;
-      const spinAcc = curveVal * 0.14;
+      const spinAcc = curveVal * 0.14 * (0.65 + powerRatio * 0.45);
 
-      const totalCurveShift = 0.5 * spinAcc * SHOT_STEPS * SHOT_STEPS;
-      const vx = (aimedWorldX - ball.worldX - totalCurveShift) / SHOT_STEPS;
+      const totalCurveShift = 0.5 * spinAcc * steps * steps;
+      const vx = ((aimedWorldX - ball.worldX) * reachFactor - totalCurveShift) / steps;
 
-      // Yükseklik ayarı: barajı aşacak kavisli uçuş + hedef çizgisinde gerçekçi yükseklik
+      // Yükseklik ayarı: çok aşağıdaysa yerden/alçaktan gider (baraja çarpar), çok yüksekse havaya/üstten gider
       const sliderHeight = Number(heightSlider.value);
       const gravity = 0.16;
-      const wallClearBonus = m.wall.length > 0 ? 22 : 6;
-      const targetHeightAtGoal = Math.max(2, sliderHeight * 0.88);
-      const peakHeight = Math.max(targetHeightAtGoal, Math.min(sliderHeight, wallClearBonus + sliderHeight * 0.35));
+      const targetHeightAtGoal = sliderHeight * (0.35 + powerRatio * 0.65);
+      const vz = (targetHeightAtGoal + 0.5 * gravity * steps * steps) / steps;
 
-      // Parabolik dikey hız: kale çizgisinde tam targetHeightAtGoal seviyesine ulaşacak şekilde
-      const vz = (targetHeightAtGoal + 0.5 * gravity * SHOT_STEPS * SHOT_STEPS) / SHOT_STEPS;
-
-      const keeperGuess = Math.max(-75, Math.min(75, ball.worldX + vx * SHOT_STEPS * 0.65));
+      // Tahmini varış noktası (falso dahil) -> kaleci tam bu yöne atlar
+      const predictedXAtGoal = ball.worldX + vx * steps + totalCurveShift;
+      const keeperGuess = Math.max(-72, Math.min(72, predictedXAtGoal));
       const clampedKeeperTarget = Math.max(
         -m.keeperDiveCap,
         Math.min(m.keeperDiveCap, keeperGuess)
       );
 
-      return { vx, vDepth, vz, gravity, spinAcc, peakHeight, clampedKeeperTarget, m };
+      return {
+        vx,
+        vDepth,
+        vz,
+        gravity,
+        spinAcc,
+        powerRatio,
+        clampedKeeperTarget,
+        m
+      };
     }
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -1017,9 +1245,7 @@
     canvas.addEventListener("pointerup", () => {
       if (!isAiming || shooter.state !== "idle") return;
       isAiming = false;
-      pendingShot = buildShotFromTarget(aimTarget.x, aimTarget.y);
-      shooter.state = "running";
-      shooter.runProgress = 0;
+      startPowerSelection(aimTarget.x, aimTarget.y);
     });
 
     canvas.addEventListener("pointercancel", () => {
@@ -1053,7 +1279,7 @@
         gameStats.goals += 1;
         gameStats.completedMissions[activeMissionId] = true;
 
-        if (activeMissionId < MISSIONS.length && gameStats.unlockedMission <= activeMissionId) {
+        if (activeMissionId < TOTAL_MISSIONS && gameStats.unlockedMission <= activeMissionId) {
           gameStats.unlockedMission = activeMissionId + 1;
         }
 
@@ -1061,7 +1287,7 @@
         await saveProgressToFirebase();
 
         setTimeout(() => {
-          if (activeMissionId < MISSIONS.length) {
+          if (activeMissionId < TOTAL_MISSIONS) {
             selectMission(activeMissionId + 1);
           } else {
             resetRound();
@@ -1076,11 +1302,33 @@
       }
     }
 
+    function updatePowerMeter() {
+      if (!isPowerSelecting) return;
+      // Zorlu yukarı-aşağı salınan hız oku
+      const speedStep = 0.034;
+      speedCursor += speedDir * speedStep;
+      if (speedCursor <= 0.04) {
+        speedCursor = 0.04;
+        speedDir = 1;
+      } else if (speedCursor >= 0.96) {
+        speedCursor = 0.96;
+        speedDir = -1;
+      }
+
+      // Sarsıntılı kırmızı kutu efekti
+      const shakeX = (Math.random() - 0.5) * 7;
+      const shakeY = (Math.random() - 0.5) * 5;
+      redShakeBox.style.transform = `translate(${shakeX}px, ${shakeY}px)`;
+      movingSpeedArrow.style.top = `${Math.round(speedCursor * 100)}%`;
+    }
+
     function updatePhysics() {
+      updatePowerMeter();
+
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
       if (shooter.state === "running" && pendingShot) {
-        shooter.runProgress = Math.min(1, shooter.runProgress + 0.09);
+        shooter.runProgress = Math.min(1, shooter.runProgress + 0.095);
         const startX = m.ballWorldX - 24;
         const startD = Math.min(0.96, m.ballDepth + 0.11);
 
@@ -1098,7 +1346,8 @@
           ball.moving = true;
           ball.trail = [];
 
-          keeper.diving = true;
+          // Kaleci şut anında hazırlanır, top belirli mesafeye gelince atlar
+          keeper.diving = false;
           keeper.diveProgress = 0;
           keeper.startWorldX = 0;
           keeper.targetWorldX = pendingShot.clampedKeeperTarget;
@@ -1116,6 +1365,12 @@
         return;
       }
 
+      // Top belirli mesafeye gelince kaleci atlamaya başlar
+      if (!keeper.diving && ball.depth <= m.keeperTriggerDepth && ball.depth > GOAL_DEPTH) {
+        keeper.diving = true;
+        keeper.diveProgress = 0;
+      }
+
       if (keeper.diving) {
         keeper.diveProgress = Math.min(1, keeper.diveProgress + m.keeperSpeed);
         const ease = 1 - Math.pow(1 - keeper.diveProgress, 2);
@@ -1123,7 +1378,7 @@
       }
 
       ball.trail.push({ worldX: ball.worldX, depth: ball.depth, z: ball.z });
-      if (ball.trail.length > 22) ball.trail.shift();
+      if (ball.trail.length > 24) ball.trail.shift();
 
       ball.vx += ball.spin;
       ball.worldX += ball.vx;
@@ -1131,19 +1386,27 @@
       ball.vz -= ball.gravity;
       ball.z = Math.max(0, ball.z + ball.vz);
 
-      // Baraj kontrolü
+      // Baraj çarpma kontrolü (alçak vuruşta veya yavaş vuruşta barajda kalır)
       for (const w of m.wall) {
-        if (Math.abs(ball.depth - w.depth) < 0.032 && Math.abs(ball.worldX - w.worldX) < 20) {
+        if (Math.abs(ball.depth - w.depth) < 0.036 && Math.abs(ball.worldX - w.worldX) < 21) {
           if (ball.z < WALL_HEIGHT_3D) {
-            handleShotFinished(false, "🧱 Baraja Çarptı! Yüksekliği artır.");
+            handleShotFinished(false, "🧱 Barajda Kaldı! Hızı ve yüksekliği ayarla.");
             return;
           }
         }
       }
 
-      // Kaleci kontrolü
-      if (Math.abs(ball.depth - GOAL_DEPTH) < 0.028) {
-        if (Math.abs(ball.worldX - keeper.worldX) <= 22 && ball.z <= 25) {
+      // Çok yavaş vuruş kale çizgisine ulaşamadan sönümlenirse
+      if (Math.abs(ball.vDepth) < 0.0042 && ball.depth > GOAL_DEPTH + 0.14) {
+        handleShotFinished(false, "🐢 Çok Yavaş Vurdun! Hız okunu yukarıda yakala.");
+        return;
+      }
+
+      // Kaleci kurtarış kontrolü (yetişirse tutar/kurtarır)
+      if (Math.abs(ball.depth - GOAL_DEPTH) < 0.032) {
+        const reachX = keeper.diving ? 24 : 15;
+        const reachZ = keeper.diving ? 28 : 22;
+        if (Math.abs(ball.worldX - keeper.worldX) <= reachX && ball.z <= reachZ) {
           handleShotFinished(false, "🧤 Kaleci Kurtardı!");
           return;
         }
@@ -1158,15 +1421,15 @@
           handleShotFinished(true, "GOOOOL!");
           return;
         } else if (insidePosts && !underBar) {
-          handleShotFinished(false, "⬆️ Havaya / Üstten Dışarı Gitti!");
+          handleShotFinished(false, "⬆️ Havaya / Üst Direkten Dışarı Gitti!");
           return;
         } else {
-          handleShotFinished(false, "❌ Dışarı Gitti! Oku kale içine çek.");
+          handleShotFinished(false, "❌ Dışarı Gitti! Nişanı kale içine çek.");
           return;
         }
       }
 
-      if (Math.abs(ball.worldX) > 250 || ball.depth > 1.05) {
+      if (Math.abs(ball.worldX) > 260 || ball.depth > 1.06) {
         handleShotFinished(false, "❌ Dışarı Gitti!");
       }
     }
@@ -1176,23 +1439,27 @@
       const g = project3D(worldX, depth, 0);
       const s = p.scale;
 
+      // 3D Yer Gölgesi (yükseklik arttıkça hafifçe küçülüp uzaklaşır)
+      const shadowScale = Math.max(0.65, 1 - heightZ * 0.008);
       ctx.beginPath();
-      ctx.ellipse(g.x, g.y + 3 * s, 13 * s, 5.5 * s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0,0,0,0.38)";
+      ctx.ellipse(g.x + heightZ * 0.14 * s, g.y + 3 * s, 14 * s * shadowScale, 6 * s * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
       ctx.fill();
 
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(tilt);
 
+      // Gövde
       ctx.fillStyle = jerseyColor;
-      ctx.strokeStyle = "#fff";
+      ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = Math.max(1.2, 2.2 * s);
       ctx.beginPath();
       ctx.roundRect(-11 * s, -22 * s, 22 * s, 20 * s, 6 * s);
       ctx.fill();
       ctx.stroke();
 
+      // Kafa
       ctx.beginPath();
       ctx.arc(0, -29 * s, 7.5 * s, 0, Math.PI * 2);
       ctx.fillStyle = "#fcd34d";
@@ -1210,10 +1477,23 @@
     function draw3DPitch() {
       const m = MISSIONS.find((x) => x.id === activeMissionId) || MISSIONS[0];
 
-      ctx.fillStyle = "#081c34";
-      ctx.fillRect(0, 0, canvas.width, 92);
+      // 3D Stadyum Gökyüzü & Işıklar
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 96);
+      skyGrad.addColorStop(0, "#040c1a");
+      skyGrad.addColorStop(1, "#0b2442");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvas.width, 96);
 
-      const stripes = 8;
+      // Tribün & Projektör ışıkları
+      for (const lx of [150, 390, 630]) {
+        ctx.fillStyle = "rgba(251, 191, 36, 0.14)";
+        ctx.beginPath();
+        ctx.arc(lx, 26, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3D Çim Şeritleri
+      const stripes = 9;
       for (let i = 0; i < stripes; i++) {
         const d1 = GOAL_DEPTH + (i / stripes) * (1 - GOAL_DEPTH);
         const d2 = GOAL_DEPTH + ((i + 1) / stripes) * (1 - GOAL_DEPTH);
@@ -1223,12 +1503,13 @@
         ctx.fillRect(0, p1.y, canvas.width, Math.max(2, p2.y - p1.y + 2));
       }
 
-      const goalLineL = project3D(-220, GOAL_DEPTH, 0);
-      const goalLineR = project3D(220, GOAL_DEPTH, 0);
-      const touchNearL = project3D(-340, 0.98, 0);
-      const touchNearR = project3D(340, 0.98, 0);
+      // Saha Çizgileri
+      const goalLineL = project3D(-230, GOAL_DEPTH, 0);
+      const goalLineR = project3D(230, GOAL_DEPTH, 0);
+      const touchNearL = project3D(-350, 0.99, 0);
+      const touchNearR = project3D(350, 0.99, 0);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.78)";
+      ctx.strokeStyle = "rgba(255,255,255,0.82)";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(goalLineL.x, goalLineL.y);
@@ -1239,10 +1520,11 @@
       ctx.lineTo(touchNearR.x, touchNearR.y);
       ctx.stroke();
 
+      // 3D Ceza Sahası
       const penFarL = project3D(-145, GOAL_DEPTH, 0);
       const penFarR = project3D(145, GOAL_DEPTH, 0);
-      const penNearL = project3D(-190, 0.54, 0);
-      const penNearR = project3D(190, 0.54, 0);
+      const penNearL = project3D(-195, 0.54, 0);
+      const penNearR = project3D(195, 0.54, 0);
 
       ctx.beginPath();
       ctx.moveTo(penFarL.x, penFarL.y);
@@ -1251,23 +1533,45 @@
       ctx.lineTo(penFarR.x, penFarR.y);
       ctx.stroke();
 
-      // Sabit 3D Kale
+      // Sabit 3D Kale (Derinlik + Ağ + Direkler)
       const postLB = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
       const postRB = project3D(GOAL_HALF_WIDTH, GOAL_DEPTH, 0);
       const postLT = project3D(-GOAL_HALF_WIDTH, GOAL_DEPTH, GOAL_HEIGHT_3D);
       const postRT = project3D(GOAL_HALF_WIDTH, GOAL_DEPTH, GOAL_HEIGHT_3D);
 
-      ctx.fillStyle = "rgba(255,255,255,0.15)";
+      const backDepth = GOAL_DEPTH - 0.05;
+      const backLB = project3D(-GOAL_HALF_WIDTH * 0.92, backDepth, 0);
+      const backRB = project3D(GOAL_HALF_WIDTH * 0.92, backDepth, 0);
+      const backLT = project3D(-GOAL_HALF_WIDTH * 0.92, backDepth, GOAL_HEIGHT_3D * 0.92);
+      const backRT = project3D(GOAL_HALF_WIDTH * 0.92, backDepth, GOAL_HEIGHT_3D * 0.92);
+
+      // Kale gölgesi yerde
+      ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
       ctx.beginPath();
       ctx.moveTo(postLB.x, postLB.y);
-      ctx.lineTo(postLT.x, postLT.y);
-      ctx.lineTo(postRT.x, postRT.y);
+      ctx.lineTo(backLB.x, backLB.y + 8);
+      ctx.lineTo(backRB.x, backRB.y + 8);
       ctx.lineTo(postRB.x, postRB.y);
       ctx.closePath();
       ctx.fill();
 
+      // Kale ağı çizgileri
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.35)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 8; i++) {
+        const u = i / 8;
+        const fx = postLB.x + (postRB.x - postLB.x) * u;
+        const bx = backLB.x + (backRB.x - backLB.x) * u;
+        ctx.beginPath();
+        ctx.moveTo(fx, postLT.y);
+        ctx.lineTo(bx, backLT.y);
+        ctx.lineTo(bx, backLB.y);
+        ctx.stroke();
+      }
+
+      // Kale direkleri ve üst direk
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 4.5;
       ctx.beginPath();
       ctx.moveTo(postLB.x, postLB.y);
       ctx.lineTo(postLT.x, postLT.y);
@@ -1275,9 +1579,10 @@
       ctx.lineTo(postRB.x, postRB.y);
       ctx.stroke();
 
+      // Derinlik sıralı karakter ve top çizimi
       const entities = [];
-      const keeperJump = keeper.diving ? Math.sin(keeper.diveProgress * Math.PI) * 10 : 0;
-      const keeperTilt = keeper.diving ? keeper.diveDir * Math.sin(keeper.diveProgress * Math.PI) * 0.85 : 0;
+      const keeperJump = keeper.diving ? Math.sin(keeper.diveProgress * Math.PI) * 11 : 0;
+      const keeperTilt = keeper.diving ? keeper.diveDir * Math.sin(keeper.diveProgress * Math.PI) * 0.9 : 0;
 
       entities.push({
         depth: GOAL_DEPTH + 0.01,
@@ -1302,7 +1607,7 @@
         draw: () => {
           ball.trail.forEach((tr, idx) => {
             const tp = project3D(tr.worldX, tr.depth, tr.z);
-            const alpha = ((idx + 1) / ball.trail.length) * 0.42;
+            const alpha = ((idx + 1) / ball.trail.length) * 0.45;
             ctx.beginPath();
             ctx.arc(tp.x, tp.y, Math.max(2, 6.5 * tp.scale), 0, Math.PI * 2);
             ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
@@ -1312,13 +1617,17 @@
           const gP = project3D(ball.worldX, ball.depth, 0);
           const aP = project3D(ball.worldX, ball.depth, ball.z);
 
+          // Topun 3D yer gölgesi (yüksekliğe göre küçülür)
+          const bShadowScale = Math.max(0.5, 1 - ball.z * 0.01);
           ctx.beginPath();
-          ctx.ellipse(gP.x, gP.y + 2, 10 * gP.scale, 5 * gP.scale, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0,0,0,0.42)";
+          ctx.ellipse(gP.x + ball.z * 0.16 * gP.scale, gP.y + 2, 11 * gP.scale * bShadowScale, 5.5 * gP.scale * bShadowScale, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
           ctx.fill();
 
+          // Topun kendisi
+          const radius = Math.max(4.5, (10.5 + ball.z * 0.03) * aP.scale);
           ctx.beginPath();
-          ctx.arc(aP.x, aP.y, Math.max(4.5, (10 + ball.z * 0.04) * aP.scale), 0, Math.PI * 2);
+          ctx.arc(aP.x, aP.y, radius, 0, Math.PI * 2);
           ctx.fillStyle = "#ffffff";
           ctx.fill();
           ctx.lineWidth = Math.max(1.2, 2.2 * aP.scale);
@@ -1330,10 +1639,11 @@
       entities.sort((a, b) => a.depth - b.depth);
       entities.forEach((ent) => ent.draw());
 
+      // Nişan oku
       if (isAiming && shooter.state === "idle") {
         const bProj = project3D(ball.worldX, ball.depth, 0);
         const curveVal = Number(curveSlider.value);
-        const heightLift = (Number(heightSlider.value) - 28) * 0.65;
+        const heightLift = (Number(heightSlider.value) - 26) * 0.65;
         const ctrlX = (bProj.x + aimTarget.x) / 2 + curveVal * 0.65;
         const ctrlY = (bProj.y + aimTarget.y) / 2 - heightLift;
 
@@ -1384,7 +1694,7 @@
             <div>
               <strong style="color:#fff;">${medal} ${escapeHtml(item.name || "Oyuncu")}</strong>
               <div style="font-size:0.68rem; color:var(--silver-muted);">
-                Gol: ${Number(item.goals || 0)} • Görev: ${Number(item.unlockedMission || 1)}/5
+                Gol: ${Number(item.goals || 0)} • Görev: ${Number(item.unlockedMission || 1)}/${TOTAL_MISSIONS}
               </div>
             </div>
             <span class="pill pill-gold">${Number(item.totalScore || 0)} P</span>
@@ -1404,4 +1714,3 @@
   </script>
 </body>
 </html>
-```[cite: 4]
